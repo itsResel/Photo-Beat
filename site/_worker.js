@@ -488,7 +488,7 @@ async function adminApi(req, env, rest) {
     }
   }
   if (rest === "testmail" && req.method === "POST") {
-    const fehler = await mailSenden(env, "Test: Benachrichtigung funktioniert", "Ab jetzt bekommst du bei jeder neuen Fotobox-Anfrage eine E-Mail.\nhttps://photobeat-galerie.pages.dev/admin/anfragen");
+    const fehler = await mailSenden(env, "Test: Benachrichtigung funktioniert", "Ab jetzt bekommst du bei jeder neuen Fotobox-Anfrage eine E-Mail.\nhttps://photo-beat.pages.dev/admin/anfragen");
     return J(fehler ? { fehler } : { ok: true }, fehler ? 502 : 200);
   }
   if (rest === "aktiv" && req.method === "POST") {
@@ -920,7 +920,7 @@ async function gaestebuchSeite(req, env, ev, istAdmin) {
 
 // ---------- Website photo-beat.de ----------
 // Dateien liegen in site/box/. Vorschau: galerie.photo-beat.de/box-vorschau/ (Passwort, noindex).
-// Hauptadresse ist www.photo-beat.de (CNAME auf photobeat-galerie.pages.dev). photo-beat.de ohne www leitet der Keyweb-Server dorthin weiter, photo-beat-box.de ebenso.
+// Hauptadresse ist www.photo-beat.de (CNAME auf photo-beat.pages.dev). photo-beat.de ohne www leitet der Keyweb-Server dorthin weiter, photo-beat-box.de ebenso.
 const BOX_HOSTS = ["photo-beat-box.de", "www.photo-beat-box.de"];
 // Adressen der früheren Fotoseite, damit alte Links und Google-Treffer ankommen
 const ALT = [[/^\/photobeatbox$/, "/"], [/^\/albums?(\/.*)?$/, "/fotografie"], [/^\/eure-hochzeit$/, "/fotografie"], [/^\/(about|blog|aus-zwei-mach-eins|das-projekt-you-can-help|das-verflixte-7-jahr|huhu-da-bin-ich-wieder|speed-retusche|zeit-vergeht-momente-bleiben|zurueck-hinter-der-kamera)(\/.*)?$/, "/ueber-mich"], [/^\/(datenschutzerklarung|cookie-richtlinie-eu)$/, "/datenschutz"], [/^\/(danke|contact\.php|kontakt)$/, "/termin#kontakt"], [/^\/gestalten$/, "/termin"], [/^\/einsatzgebiet$/, "/preise#anfahrt"], [/^\/highlights$/, "/so-funktionierts#highlights"]];
@@ -1148,7 +1148,7 @@ function anfrageMail(d, tag, vorgemerkt) {
   const kurz = (v) => (typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, 300) : "");
   const zeilen = [["Datum", datum], ["Anlass", anlass], ["Art", art], ["Welten", kurz(d.welt)], ["Paket", kurz(d.paket)], ["Extras", kurz(d.highlights)], ["Summe", /^\d+$/.test(kurz(d.gesamt)) ? kurz(d.gesamt) + " €" : kurz(d.gesamt)], ["Code", d.geschenk ? `${kurz(d.code)} (Fotoaufgaben geschenkt)` : ""]].filter((z) => z[1]);
   const status = !tag ? "" : vorgemerkt ? "Der Tag ist jetzt vorgemerkt." : "Achtung: Der Tag war schon vergeben oder liegt zurück.";
-  const link = "https://photobeat-galerie.pages.dev/admin/anfragen";
+  const link = "https://photo-beat.pages.dev/admin/anfragen";
   const text = [...zeilen.map((z) => `${z[0]}: ${z[1]}`), status, "", "Name, Kontakt und alle Details:", link].filter((x) => x !== null).join("\n");
   const e = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const html = `<!doctype html><html><body style="margin:0;background:#eef1f2;font-family:Montserrat,Segoe UI,Arial,sans-serif;color:#0c0f10">

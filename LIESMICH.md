@@ -19,13 +19,13 @@ Danach im Cloudflare-Dashboard:
 4. **Workers & Pages → photobeat-galerie → Einstellungen → Bindungen → Hinzufügen → R2-Bucket**
    Variablenname: `BUCKET`, Bucket: `photobeat-galerie`. Speichern.
 5. Einmal neu veröffentlichen (Schritt 3 wiederholen), damit die Bindung greift.
-6. Testen unter `https://photobeat-galerie.pages.dev` – es sollte „Photo Beat Fotobox“ erscheinen.
+6. Testen unter `https://photo-beat.pages.dev` – es sollte „Photo Beat Fotobox“ erscheinen.
 
 ## 2. Eigene Domain galerie.photo-beat.de
 
 1. **Workers & Pages → photobeat-galerie → Benutzerdefinierte Domains → Domain einrichten** → `galerie.photo-beat.de`
 2. Cloudflare zeigt einen CNAME an. Bei deinem DNS-Anbieter eintragen:
-   Name/Host: `galerie` · Typ: `CNAME` · Ziel: `photobeat-galerie.pages.dev`
+   Name/Host: `galerie` · Typ: `CNAME` · Ziel: `photo-beat.pages.dev`
 3. Warten, bis Cloudflare „Aktiv“ anzeigt (meist wenige Minuten bis 1 Stunde). Das SSL-Zertifikat kommt automatisch.
 
 ## 3. Fotobox-PC
@@ -85,7 +85,7 @@ Unten auf jeder Galerie steht immer „Fotobox & Galerie von Photo Beat“ mit L
 
 ## Verwaltung
 
-**https://photobeat-galerie.pages.dev/admin** (nur diese Adresse, unter galerie.photo-beat.de/admin ist sie gesperrt).
+**https://photo-beat.pages.dev/admin** (nur diese Adresse, unter galerie.photo-beat.de/admin ist sie gesperrt).
 Anmeldung über Cloudflare Access mit einem Einmal-Code per Mail an theres.wostratzky@gmail.com.
 
 - Events anlegen, bearbeiten, löschen
@@ -98,11 +98,11 @@ Anmeldung über Cloudflare Access mit einem Einmal-Code per Mail an theres.wostr
 - Anfragen (`/admin/anfragen`): „Zusagen“ macht den Tag gebucht, „Absagen“ gibt ihn wieder frei
 - Foto per E-Mail und Kontakte (Firmen): im Event unter „Foto per E-Mail und Kontakte“ einschalten. „Gast kann es sich schicken lassen“ zeigt das Foto sofort, „E-Mail vor dem Download“ hält es bis zur Eingabe unscharf. Listen unter `/admin/kontakte/<event>`. Neuigkeiten nur nach Bestätigung per E-Mail (Double-Opt-in). Versand an Gäste braucht in Cloudflare zusätzlich `MAIL_ABSENDER` mit einer bei Resend freigegebenen Domain, z. B. `fotobox@send.photo-beat.de`. Kostenloser Resend-Tarif: 100 E-Mails am Tag, der Rest bleibt liegen und lässt sich mit „Jetzt senden“ nachschicken
 - Wechselnde Sprüche auf dem Druck: in `site/box/live/<welt>.html` im Feld `data-sp` der Druckvorlage, mit `|` getrennt, `/` = neue Zeile, `{name}` = Name. Auf der Box gibt es den Wechsel noch nicht: Breeze druckt pro Profil eine feste Vorlage, der Fotobox-Server muss sie nach jedem Foto austauschen
-- Website photo-beat.de: alles in `site/box/`, Vorschau unter `/box-vorschau/` (Passwort). Hauptadresse ist **www.photo-beat.de** (im Pages-Projekt eingetragen, im KeyHelp per CNAME `www` → `photobeat-galerie.pages.dev`). photo-beat.de ohne www und photo-beat-box.de leitet der Keyweb-Server weiter. Alte Adressen der Fotoseite leitet `ALT` in `site/_worker.js` um
+- Website photo-beat.de: alles in `site/box/`, Vorschau unter `/box-vorschau/` (Passwort). Hauptadresse ist **www.photo-beat.de** (im Pages-Projekt eingetragen, im KeyHelp per CNAME `www` → `photo-beat.pages.dev`). photo-beat.de ohne www und photo-beat-box.de leitet der Keyweb-Server weiter. Alte Adressen der Fotoseite leitet `ALT` in `site/_worker.js` um
 - Die frühere eigene Fotoseite liegt komplett im Git-Zweig `fotoseite`, die Texte zusätzlich in `quellen/foto/`
 - E-Mail bei neuer Anfrage: Konto bei resend.com mit info@photo-beat.de anlegen, dort einen API-Schlüssel mit „Sending access“ erstellen und im Pages-Projekt als Secret `MAIL_SCHLUESSEL` eintragen, danach neu bereitstellen. Prüfen mit „Test-E-Mail senden“ unter Anfragen. Die E-Mail enthält keine Kundendaten, nur Datum und Anlass
 
-Technik: Access-App „photobeat-galerie - Cloudflare Pages“ schützt `photobeat-galerie.pages.dev/admin` und `/api/admin`.
+Technik: Access-App „photobeat-galerie - Cloudflare Pages“ schützt `photo-beat.pages.dev/admin` und `/api/admin`.
 Im Pages-Projekt stehen dafür die Variablen `ACCESS_TEAM` (kleinwerk), `ACCESS_AUD` und `ADMIN_EMAIL`. Der Worker prüft das Access-Token selbst noch einmal.
 
 ## Breeze
