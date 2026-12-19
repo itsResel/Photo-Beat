@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Termin prüfen | Fotobox Photo Beat Chemnitz</title>
+<meta name="description" content="Prüft sofort, ob die Fotobox an eurem Wunschtermin frei ist, und fragt in einer Minute an.">
+<meta name="theme-color" content="#f3f5f6">
+<link rel="preload" href="fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<!--google--><link rel="canonical" href="https://www.photo-beat.de/termin"><link rel="icon" href="img/icon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Photo Beat Fotobox"><meta property="og:title" content="Termin prüfen | Fotobox Photo Beat Chemnitz"><meta property="og:description" content="Prüft sofort, ob die Fotobox an eurem Wunschtermin frei ist, und fragt in einer Minute an."><meta property="og:url" content="https://www.photo-beat.de/termin"><meta property="og:image" content="https://www.photo-beat.de/img/teilen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/google-->
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="kopf"><div class="wrap">
+ <a class="logo" href="./" aria-label="Photo Beat Startseite"><img src="img/logo-dunkel.webp" alt="Photo Beat" width="300" height="160"></a>
+ <nav aria-label="Hauptmenü"><ul><li><a href="so-funktionierts">Die Box</a></li><li><a href="preise">Preise</a></li><li><a href="fotobox-firmenfeier">Für Firmen</a></li><li><a href="fotografie">Fotografie</a></li><li><a href="ueber-mich">Über mich</a></li><li><a href="faq">FAQ</a></li></ul></nav>
+ <div class="rechts"><a class="btn klein" href="termin">Termin prüfen</a><button class="menue-btn" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü"><span></span></button></div>
+</div></header>
+<div class="menue" id="menue"><a href="so-funktionierts">Die Box<span aria-hidden="true">›</span></a><a href="preise">Preise<span aria-hidden="true">›</span></a><a href="fotobox-firmenfeier">Für Firmen<span aria-hidden="true">›</span></a><a href="fotografie">Fotografie<span aria-hidden="true">›</span></a><a href="ueber-mich">Über mich<span aria-hidden="true">›</span></a><a href="faq">FAQ<span aria-hidden="true">›</span></a></div>
+<main id="inhalt">
+
+<section class="buehne termin" id="kalender" data-ohne-leiste><div class="wrap">
+ <h1>Ist euer Tag frei?</h1><p class="vorspann grau">Datum antippen, kurz ausfüllen, fertig. Mein Angebot kommt innerhalb von 24 Stunden.</p>
+ <form class="anfrage termin-karte" id="anfrage" data-schritt="1">
+  <ol class="fort" aria-label="Fortschritt"><li>Datum</li><li>Feier</li><li>Welt</li><li>Extras</li></ol>
+  <div class="kal" data-kalender="formular">
+   <h2>1. Euer Datum</h2>
+   <div class="kal-kopf"><button type="button" data-zurueck aria-label="Vorheriger Monat">‹</button><b aria-live="polite"></b><button type="button" data-vor aria-label="Nächster Monat">›</button></div>
+   <div class="kal-grid"></div>
+   <div class="kal-legende"><span><i></i>frei</span><span>grau: vergeben</span></div>
+   <div class="kal-ergebnis" aria-live="polite"></div>
+   <button class="btn nur-handy" type="button" data-zu="2" hidden>Weiter</button>
+  </div>
+  <div class="tf">
+   <h2>2. Eure Feier</h2>
+   <input type="hidden" name="art" value="kurz"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <p class="tf-tag nur-handy" hidden><b></b><button type="button" data-zu="1">ändern</button></p>
+   <label class="tf-datum">Datum<input name="datum" type="date" required></label>
+   <label>Anlass<select name="anlass"><option data-k="hochzeit">Hochzeit</option><option data-k="geburtstag">Geburtstag</option><option data-k="kinder">Kindergeburtstag</option><option data-k="familie">Jugendweihe / Familienfeier</option><option data-k="motto">Mottoparty</option><option data-k="firma">Firmenfeier</option><option data-k="andere">Etwas anderes</option></select></label>
+   <label>Euer Name<input name="name" required autocomplete="name"></label>
+   <label>E-Mail<input name="mail" type="email" required autocomplete="email"></label>
+   <label><span>Telefon <span class="klein">(optional)</span></span><input name="tel" type="tel" autocomplete="tel"></label>
+   <label><span>Ort <span class="klein">(optional)</span></span><input name="ort" autocomplete="address-level2"></label>
+   <div class="nur-handy tf-knoepfe"><button class="btn" type="button" data-zu="3">Weiter zu euren Wünschen</button><button class="btn zweit" type="submit">Ohne Wünsche absenden</button></div>
+  </div>
+  <div class="tw" id="wuensche">
+   <div class="teil teil-a"><button class="zurueck nur-handy" type="button" data-zu="2">‹ Zurück</button>
+   <h2>3. Eure Wünsche <span class="klein">(optional)</span></h2>
+   <p class="grau">Hakt an, was euch gefällt.<span class="nur-gross"> Noch unsicher? Dann <a href="#senden">überspringt das</a> und schickt die Anfrage einfach so ab.</span></p>
+   <fieldset><legend>Welche Welt gefällt euch? <span class="klein">Gern auch mehrere</span></legend><div class="kacheln"><label class="kachel" data-a="geburtstag"><input type="checkbox" name="welt" value="Level Up" data-k="levelup"><img src="w/levelup.webp" alt="" width="480" height="270" loading="lazy"><b>Level Up</b></label><label class="kachel" data-a="hochzeit geburtstag kinder familie motto firma"><input type="checkbox" name="welt" value="Pur" data-k="pur"><img src="w/pur.webp" alt="" width="480" height="270" loading="lazy"><b>Pur</b></label><label class="kachel" data-a="kinder familie"><input type="checkbox" name="welt" value="Es war einmal" data-k="maerchen"><img src="w/maerchen.webp" alt="" width="480" height="270" loading="lazy"><b>Es war einmal</b></label><label class="kachel" data-a="kinder"><input type="checkbox" name="welt" value="Weltraum-Mission" data-k="space"><img src="w/space.webp" alt="" width="480" height="270" loading="lazy"><b>Weltraum-Mission</b></label><label class="kachel" data-a="hochzeit geburtstag familie motto firma"><input type="checkbox" name="welt" value="Nachtlicht" data-k="nacht"><img src="w/nacht.webp" alt="" width="480" height="270" loading="lazy"><b>Nachtlicht</b></label><label class="kachel" data-a="familie"><input type="checkbox" name="welt" value="Nächster Halt: Zukunft" data-k="boarding"><img src="w/boarding.webp" alt="" width="480" height="270" loading="lazy"><b>Nächster Halt: Zukunft</b></label><label class="kachel" data-a="kinder geburtstag motto firma"><input type="checkbox" name="welt" value="Comic-Helden" data-k="comic"><img src="w/comic.webp" alt="" width="480" height="270" loading="lazy"><b>Comic-Helden</b></label><label class="kachel" data-a="kinder"><input type="checkbox" name="welt" value="Dino-Expedition" data-k="dino"><img src="w/dino.webp" alt="" width="480" height="270" loading="lazy"><b>Dino-Expedition</b></label><label class="kachel" data-a="hochzeit familie"><input type="checkbox" name="welt" value="Polaroid-Wand" data-k="polaroid"><img src="w/polaroid.webp" alt="" width="480" height="270" loading="lazy"><b>Polaroid-Wand</b></label><label class="kachel" data-a="motto geburtstag firma"><input type="checkbox" name="welt" value="Der große Coup" data-k="heist"><img src="w/heist.webp" alt="" width="480" height="270" loading="lazy"><b>Der große Coup</b></label><label class="kachel" data-a="kinder"><input type="checkbox" name="welt" value="Abtauchen" data-k="wasser"><img src="w/wasser.webp" alt="" width="480" height="270" loading="lazy"><b>Abtauchen</b></label><label class="kachel" data-a="hochzeit"><input type="checkbox" name="welt" value="Luftpost" data-k="luftpost"><img src="w/luftpost.webp" alt="" width="480" height="270" loading="lazy"><b>Luftpost</b></label><label class="kachel" data-a="kinder"><input type="checkbox" name="welt" value="Anstoß" data-k="fussball"><img src="w/fussball.webp" alt="" width="480" height="270" loading="lazy"><b>Anstoß</b></label><label class="kachel" data-a="motto geburtstag"><input type="checkbox" name="welt" value="Videothek 80er" data-k="vhs"><img src="w/vhs.webp" alt="" width="480" height="270" loading="lazy"><b>Videothek 80er</b></label><label class="kachel" data-a="familie"><input type="checkbox" name="welt" value="Baby loading" data-k="baby"><img src="w/baby.webp" alt="" width="480" height="270" loading="lazy"><b>Baby loading</b></label><label class="kachel" data-a="kinder"><input type="checkbox" name="welt" value="Live-Stream" data-k="streamer"><img src="w/streamer.webp" alt="" width="480" height="270" loading="lazy"><b>Live-Stream</b></label><label class="kachel" data-a="motto geburtstag"><input type="checkbox" name="welt" value="Wild West Saloon" data-k="saloon"><img src="w/saloon.webp" alt="" width="480" height="270" loading="lazy"><b>Wild West Saloon</b></label><label class="kachel" data-a="hochzeit geburtstag familie firma"><input type="checkbox" name="welt" value="Farbblock" data-k="block"><img src="w/block.webp" alt="" width="480" height="270" loading="lazy"><b>Farbblock</b></label><label class="kachel" data-a="hochzeit"><input type="checkbox" name="welt" value="Ein Film von …" data-k="film"><img src="w/film.webp" alt="" width="480" height="270" loading="lazy"><b>Ein Film von …</b></label><label class="kachel" data-a="firma"><input type="checkbox" name="welt" value="Breaking News" data-k="news"><img src="w/news.webp" alt="" width="480" height="270" loading="lazy"><b>Breaking News</b></label><label class="kachel" data-a="firma"><input type="checkbox" name="welt" value="Magazin-Cover" data-k="magazin"><img src="w/magazin.webp" alt="" width="480" height="270" loading="lazy"><b>Magazin-Cover</b></label></div>
+    <div class="pillen"><label class="pille"><input type="checkbox" name="eigen" value="Eigenes Design" data-k="eigen"><span><b>Eigenes Design</b>Keine fertige Welt, sondern ganz nach euren Wünschen</span><em>+ 50 €</em></label></div></fieldset>
+   <fieldset><legend>Welches Paket?</legend><div class="pillen paketwahl-neu"><label class="pille"><input type="radio" name="paket" value="" data-k="" checked><span><b>Noch offen</b>Ich berate euch gern</span></label><label class="pille"><input type="radio" name="paket" value="Digital" data-k="digital"><span><b>Digital</b>Fotos per QR-Code aufs Handy</span><em>249 €</em></label><label class="pille"><input type="radio" name="paket" value="Druck 200" data-k="druck200"><span><b>Druck 200</b>Dazu bis 200 Sofortdrucke</span><em>319 €</em></label><label class="pille"><input type="radio" name="paket" value="Druck 400" data-k="druck400"><span><b>Druck 400</b>Dazu bis 400 Sofortdrucke</span><em>369 €</em></label></div></fieldset>
+   <button class="btn nur-handy" type="button" data-zu="4">Weiter</button></div>
+   <div class="teil teil-b"><button class="zurueck nur-handy" type="button" data-zu="3">‹ Zurück</button>
+   <fieldset><legend>Extras dazu? <span class="klein">Alle drei zusammen 129 €</span></legend><div class="pillen drei"><label class="pille"><input type="checkbox" name="highlights" value="KI-Bilder" data-k="ki"><span><b>KI-Bilder</b>Gemälde, Comic oder Filmplakat</span><em>+ 59 €</em></label><label class="pille"><input type="checkbox" name="highlights" value="Fotoaufgaben" data-k="aufgaben"><span><b>Fotoaufgaben</b>Lustige Aufgaben vor dem Foto</span><em>+ 29 €</em></label><label class="pille"><input type="checkbox" name="highlights" value="Erinnerungs-Paket" data-k="erinnerung"><span><b>Erinnerungs-Paket</b>Gästebuch, Video und Fotomosaik</span><em>+ 59 €</em></label></div></fieldset>
+   <div class="tw-ende">
+    <label><span>Noch etwas? <span class="klein">(optional)</span></span><textarea name="msg" rows="3"></textarea></label>
+    <label><span>Code von der Karte <span class="klein">(optional)</span></span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><span class="klein code-info" aria-live="polite"></span></label>
+   </div>
+   <p class="tw-summe" aria-live="polite"></p>
+   <button class="btn" type="submit" id="senden">Angebot anfragen</button>
+   <p class="klein">Unverbindlich: Ihr bekommt erst ein Angebot. Eure Angaben nutze ich nur dafür. Mehr in der <a href="datenschutz">Datenschutzerklärung</a>.</p></div>
+  </div>
+  <p class="ok" aria-live="polite"></p>
+ </form>
+ <div class="direkt" id="kontakt"><h2>Lieber direkt fragen?</h2><p class="grau">Schreibt mir oder ruft an. Während eurer Feier erreicht ihr mich unter derselben Nummer.</p>
+  <div class="reihe"><a class="btn" href="https://wa.me/4915778134202?text=Hallo%20Photo%20Beat%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Fotobox." target="_blank" rel="noopener">WhatsApp schreiben</a><a class="btn zweit" href="tel:+4915778134202">0157 7813 4202</a><a class="btn zweit" href="mailto:info@photo-beat.de">info@photo-beat.de</a></div></div>
+</div></section>
+
+</main>
+<footer class="fuss"><div class="wrap spalten">
+ <div><b>Photo Beat</b>Fotobox mieten in Chemnitz und Mittelsachsen. Studioblitz, Sofortdruck, Motto-Welten.<br><a class="fuss-wa" href="https://wa.me/4915778134202?text=Hallo%20Photo%20Beat%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Fotobox." target="_blank" rel="noopener" aria-label="0157 7813 4202, per WhatsApp schreiben"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>0157 7813 4202</a> · <a href="mailto:info@photo-beat.de">info@photo-beat.de</a><span class="ki-hinweis">* AI: Diese Bilder sind mit künstlicher Intelligenz erstellt, die Personen sind erfunden. Das mache ich aus Datenschutzgründen, so muss ich keine Gäste von echten Feiern zeigen.</span></div>
+ <div><b>Anlässe</b><ul><li><a href="fotobox-hochzeit">Hochzeit</a></li><li><a href="fotobox-firmenfeier">Firmenfeier</a></li><li><a href="so-funktionierts#welten-geburtstag">Geburtstag</a></li><li><a href="so-funktionierts#welten-kinder">Kinder &amp; Teens</a></li><li><a href="so-funktionierts#welten-familie">Jugendweihe &amp; Familie</a></li><li><a href="so-funktionierts#welten-motto">Mottoparty</a></li></ul></div>
+ <div><b>Infos</b><ul><li><a href="so-funktionierts">Die Box</a></li><li><a href="so-funktionierts#highlights">Highlights</a></li><li><a href="preise#anfahrt">Anfahrt</a></li><li><a href="fotografie">Fotografie</a></li><li><a href="ueber-mich">Über mich</a></li><li><a href="faq">FAQ</a></li><li><a href="termin#kontakt">Kontakt</a></li></ul></div>
+ <div><b>Rechtliches</b><ul><li><a href="impressum">Impressum</a></li><li><a href="datenschutz">Datenschutz</a></li><li><a href="mietbedingungen">Mietbedingungen</a></li></ul><a class="insta" href="https://www.instagram.com/photobeat.chemnitz/" aria-label="Photo Beat auf Instagram"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg></a></div>
+</div></footer>
+
+<div class="blitz" aria-hidden="true"></div>
+
+<script src="site.js" defer></script>
+</body>
+</html>

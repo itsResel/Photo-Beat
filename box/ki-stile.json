@@ -1,0 +1,203 @@
+{
+ "hinweis": "Feste KI-Stile für die Fotobox. vorspann + stil ergibt den fertigen Text. Steht bei einem Stil fertig, gilt nur dieser Text. Nur diese Texte verwenden, keine freie Eingabe durch Gäste.",
+ "modell": "gpt-image (getestet mit GPT Image 2.6, 3:2, mittlere Qualität)",
+ "vorspann": "Edit the attached photo booth picture. Keep exactly the same number of people, the same order and poses. Every person must stay clearly recognisable: same face, age, skin tone, hair, beard, glasses and expression. Do not add, remove, slim, beautify or age anyone. Everybody is fully and modestly dressed. Family friendly, no real weapons, no blood, no alcohol. No text, letters, numbers, logos, flags or watermarks. Original design only: no characters, costumes or places from existing films, series, games or brands. Keep all heads completely inside the frame. Style: ",
+ "stile": [
+  {
+   "id": "trickfilm",
+   "name": "Trickfilm",
+   "kurz": "Ihr als Filmfiguren",
+   "passt_zu": "Jede Feier, Kinder, Familie, Hochzeit",
+   "stil": "",
+   "fertig": "Turn the people in the attached photo booth picture into stylised characters of a modern 3D animated family comedy film and render one still from that film. Keep exactly the same number of people, the same order and poses, and their hairstyle, hair colour, age, skin tone, beard, glasses and own clothes, so friends recognise them at once. Do not add or remove anyone. Strong caricature, not a retouched photo: simplified rounded shapes, heads about a third larger than real, very big round eyes with large irises, thick soft eyebrows, small button noses, chubby cheeks, slightly large ears, small chins, thin necks, narrow shoulders. Skin is smooth matte and soft like vinyl with gentle light shining through the ears, no pores, no wrinkles, no realistic teeth detail, only one simple white row of teeth. Hair is sculpted in chunky clumps. Clothes with visible cosy fabric texture. Calm natural colours, soft light, shallow depth of field. Soft warm window light. Background: a cosy slightly blurred living room with a sofa, lamp and plants. Family friendly, no weapons, no alcohol. No text, letters, numbers, logos or watermarks. Original characters only, nobody from existing films, series or games. Keep all heads completely inside the frame."
+  },
+  {
+   "id": "schloss",
+   "name": "Märchenschloss",
+   "kurz": "Trickfilm mit Krönchen",
+   "passt_zu": "Es war einmal, Kinder, Hochzeit",
+   "stil": "",
+   "fertig": "Turn the people in the attached photo booth picture into stylised characters of a modern 3D animated family comedy film and render one still from that film. Keep exactly the same number of people, the same order and poses, and their hairstyle, hair colour, age, skin tone, beard and glasses, so friends recognise them at once. Do not add or remove anyone. Strong caricature, not a retouched photo: simplified rounded shapes, heads about a third larger than real, very big round eyes with large irises, thick soft eyebrows, small button noses, chubby cheeks, slightly large ears, small chins, thin necks, narrow shoulders. Skin is smooth matte and soft like vinyl with gentle light shining through the ears, no pores, no wrinkles, no realistic teeth detail, only one simple white row of teeth. Hair is sculpted in chunky clumps. Clothes with visible cosy fabric texture. Calm natural colours, soft light, shallow depth of field. They wear simple fairy tale clothes in sky blue, rose and cream velvet with little gold crowns. Background: a slightly blurred original storybook castle with round towers on a green hill at golden hour, rose bushes and a few floating paper lanterns. Family friendly, no weapons, no alcohol. No text, letters, numbers, logos or watermarks. Original characters only, nobody from existing films, series or games. Keep all heads completely inside the frame."
+  },
+  {
+   "id": "eis",
+   "name": "Eiswelt",
+   "kurz": "Trickfilm mit Schneemann",
+   "passt_zu": "Winter, Weihnachten, Kinder",
+   "stil": "",
+   "fertig": "Turn the people in the attached photo booth picture into stylised characters of a modern 3D animated family comedy film and render one still from that film. Keep exactly the same number of people, the same order and poses, and their hairstyle, hair colour, age, skin tone, beard and glasses, so friends recognise them at once. Do not add or remove anyone. Strong caricature, not a retouched photo: simplified rounded shapes, heads about a third larger than real, very big round eyes with large irises, thick soft eyebrows, small button noses, chubby cheeks, slightly large ears, small chins, thin necks, narrow shoulders. Skin is smooth matte and soft like vinyl with gentle light shining through the ears, no pores, no wrinkles, no realistic teeth detail, only one simple white row of teeth. Hair is sculpted in chunky clumps. Clothes with visible cosy fabric texture. Calm natural colours, soft light, shallow depth of field. They wear simple chunky knitted winter hats, scarves and padded jackets in berry red, mustard and navy. Background: a slightly blurred snowy village at blue hour with warm windows, a small ice castle on a hill, soft northern lights, big snowflakes, and a small original round snowman with a knitted hat and button eyes, no carrot nose, standing at the side without covering anyone. Family friendly, no weapons, no alcohol. No text, letters, numbers, logos or watermarks. Original characters only, nobody from existing films, series or games. Keep all heads completely inside the frame."
+  },
+  {
+   "id": "unterwasser",
+   "name": "Unterwasser",
+   "kurz": "Trickfilm in der Korallenstadt",
+   "passt_zu": "Abtauchen, Kinder",
+   "stil": "",
+   "fertig": "Turn the people in the attached photo booth picture into stylised characters of a modern 3D animated family comedy film and render one still from that film. Keep exactly the same number of people, the same order and poses, and their hairstyle, hair colour, age, skin tone, beard and glasses, so friends recognise them at once. Do not add or remove anyone. Strong caricature, not a retouched photo: simplified rounded shapes, heads about a third larger than real, very big round eyes with large irises, thick soft eyebrows, small button noses, chubby cheeks, slightly large ears, small chins, thin necks, narrow shoulders. Skin is smooth matte and soft like vinyl with gentle light shining through the ears, no pores, no wrinkles, no realistic teeth detail, only one simple white row of teeth. Hair is sculpted in chunky clumps. Clothes with visible cosy fabric texture. Calm natural colours, soft light, shallow depth of field. They are underwater, hair floating gently, and wear simple long-sleeved tops with soft turquoise and coral fish-scale pattern, shell buttons and little seashell crowns. Background: a slightly blurred original coral reef town with shell houses and glowing windows, sun rays from above, bubbles, a few round colourful fish and a friendly little octopus at the side, covering nobody. Family friendly, no weapons, no alcohol. No text, letters, numbers, logos or watermarks. Original characters only, nobody from existing films, series or games. Keep all heads completely inside the frame."
+  },
+  {
+   "id": "savanne",
+   "name": "Savanne",
+   "kurz": "Trickfilm mit Babyelefant",
+   "passt_zu": "Dino-Expedition, Kinder",
+   "stil": "",
+   "fertig": "Turn the people in the attached photo booth picture into stylised characters of a modern 3D animated family comedy film and render one still from that film. Keep exactly the same number of people, the same order and poses, and their hairstyle, hair colour, age, skin tone, beard and glasses, so friends recognise them at once. Do not add or remove anyone. Strong caricature, not a retouched photo: simplified rounded shapes, heads about a third larger than real, very big round eyes with large irises, thick soft eyebrows, small button noses, chubby cheeks, slightly large ears, small chins, thin necks, narrow shoulders. Skin is smooth matte and soft like vinyl with gentle light shining through the ears, no pores, no wrinkles, no realistic teeth detail, only one simple white row of teeth. Hair is sculpted in chunky clumps. Clothes with visible cosy fabric texture. Calm natural colours, soft light, shallow depth of field. They wear simple explorer shirts in sand and olive with orange neckerchiefs. Background: a slightly blurred wide savanna at golden sunrise with umbrella trees, giraffes and zebras far away, and one cute original round baby elephant at the side, covering nobody. No lions, no rock cliff, no hats. Family friendly, no weapons, no alcohol. No text, letters, numbers, logos or watermarks. Original characters only, nobody from existing films, series or games. Keep all heads completely inside the frame."
+  },
+  {
+   "id": "sternenflug",
+   "name": "Sternenflug",
+   "kurz": "Trickfilm im fliegenden Schiff",
+   "passt_zu": "Es war einmal, Mission, Kinder",
+   "stil": "",
+   "fertig": "Turn the people in the attached photo booth picture into stylised characters of a modern 3D animated family comedy film and render one still from that film. Keep exactly the same number of people, the same order and poses, and their hairstyle, hair colour, age, skin tone, beard and glasses, so friends recognise them at once. Do not add or remove anyone. Strong caricature, not a retouched photo: simplified rounded shapes, heads about a third larger than real, very big round eyes with large irises, thick soft eyebrows, small button noses, chubby cheeks, slightly large ears, small chins, thin necks, narrow shoulders. Skin is smooth matte and soft like vinyl with gentle light shining through the ears, no pores, no wrinkles, no realistic teeth detail, only one simple white row of teeth. Hair is sculpted in chunky clumps. Clothes with visible cosy fabric texture. Calm natural colours, soft light, shallow depth of field. Soft warm lantern light. They wear cosy velvet jackets in emerald and plum with small gold stars and sit in an original little wooden flying boat with patchwork sails. Background: slightly blurred night sky with a big full moon, soft clouds, shooting stars and a fairy tale town with a thousand warm lights far below. Family friendly, no weapons, no alcohol. No text, letters, numbers, logos or watermarks. Original characters only, nobody from existing films, series or games. Keep all heads completely inside the frame."
+  },
+  {
+   "id": "maerchen",
+   "name": "Märchen",
+   "kurz": "Könige, Feen und ein Turm",
+   "passt_zu": "Märchen-Welt, Kinder",
+   "stil": "an original fairy tale in painterly 3D animation look: adults as kind king and queen in velvet and embroidered linen, children as young adventurers with small crowns or flower wreaths, behind them a crooked stone tower with roses, lanterns and fireflies at dusk."
+  },
+  {
+   "id": "comicheld",
+   "name": "Comic-Helden",
+   "kurz": "Ein eigenes Heldenteam",
+   "passt_zu": "Comic-Welt, Firmen, Geburtstag",
+   "stil": "a printed comic panel with bold ink lines, halftone dots and flat yellow, red and cyan. The people are an invented hero team in simple colourful suits with plain capes and no emblems, standing proudly on a rooftop, light beams and a burst shape behind them."
+  },
+  {
+   "id": "dino",
+   "name": "Dino-Expedition",
+   "kurz": "Forscher im Urwald",
+   "passt_zu": "Dino-Welt, Kinder",
+   "stil": "realistic adventure photo: everyone wears khaki explorer shirts, hats and scarves in a misty prehistoric jungle, a friendly curious long-necked dinosaur lowers its head right behind the group, warm sunbeams."
+  },
+  {
+   "id": "taucher",
+   "name": "Taucher",
+   "kurz": "Im Korallenriff",
+   "passt_zu": "Unterwasser-Welt, Kinder",
+   "stil": "painterly 3D animated film look: the group as divers in colourful old-fashioned diving suits with large open-faced glass helmets so all faces stay fully visible, coral reef, a smiling sea turtle and small glowing fish around them, light rays from above."
+  },
+  {
+   "id": "astronaut",
+   "name": "Astronauten",
+   "kurz": "Crew im All",
+   "passt_zu": "Mission, Kinder",
+   "stil": "realistic photo: everyone in white and orange space suits without helmets, plain patches, inside a spaceship with a large round window showing a purple ringed planet, soft blue and warm light."
+  },
+  {
+   "id": "tresor",
+   "name": "Der große Coup",
+   "kurz": "Im Tresorraum",
+   "passt_zu": "Coup-Welt, Mottoparty",
+   "stil": "",
+   "fertig": "Edit this photo into a cinematic bank-heist scene. Keep every person exactly as they are: same faces, expressions, hair, glasses, body shapes, poses and number of people, fully recognizable and photorealistic. Dress everyone in matching red hooded work jumpsuits with a black utility belt. Replace the background with the inside of a bank vault: a massive round steel vault door standing open, stacks of euro banknotes and gold bars, thick red smoke drifting along the floor, a red rotating alarm light casting red glow. Dramatic film lighting, sharp focus on the people. Any money shown, including cash held in hands, must be euro banknotes, never US dollars. No masks, no weapons, no text, no logos."
+  },
+  {
+   "id": "western",
+   "name": "Wild West",
+   "kurz": "Gezeichnet wie auf dem Steckbrief",
+   "passt_zu": "Saloon, Mottoparty",
+   "stil": "hand-drawn wanted poster portrait from the 1880s: dense sepia-brown ink pen drawing with fine cross-hatching and engraving lines on aged yellowed parchment with light stains. Everyone wears a large worn cowboy hat, neckerchief, waistcoat and leather coat. The drawing fades into loose pen strokes at the lower edges, the background is only the empty parchment, no frame. Monochrome brown ink only, no photo texture. Nobody holds a weapon."
+  },
+  {
+   "id": "neon80",
+   "name": "80er Neon",
+   "kurz": "Studio-Porträt mit Laser",
+   "passt_zu": "Videothek, 80er-Party",
+   "stil": "original 1980s studio portrait: big hair styled volume while hair colour stays, bright windbreakers and denim, magenta and cyan neon rim light, laser beam grid backdrop, light film grain and soft analog glow."
+  },
+  {
+   "id": "pixel",
+   "name": "Pixel-Helden",
+   "kurz": "Wie im Videospiel",
+   "passt_zu": "Level Up, Geburtstag",
+   "stil": "detailed 16-bit pixel art in a limited palette of purple, pink, gold and mint: the group as playable heroes of an invented retro video game, standing on a platform with coins, a trophy and stars, faces large enough to stay recognisable."
+  },
+  {
+   "id": "stummfilm",
+   "name": "Stummfilm",
+   "kurz": "Schwarz-Weiß wie 1925",
+   "passt_zu": "Film, Hochzeit",
+   "stil": "black and white still from a 1925 silent film: tailcoats, pearls, feather headbands and bow ties, theatrical lighting, velvet curtain, soft vignette, fine film scratches."
+  },
+  {
+   "id": "aquarell",
+   "name": "Aquarell",
+   "kurz": "Zartes Gemälde",
+   "passt_zu": "Luftpost, Hochzeit",
+   "stil": "delicate hand-painted watercolour portrait with loose pencil lines, soft washes of rose, sage and cream, small flowers and eucalyptus at the edges, white paper showing through, faces painted carefully."
+  },
+  {
+   "id": "oel",
+   "name": "Ölgemälde",
+   "kurz": "Wie im Museum",
+   "passt_zu": "Schlicht, Hochzeit, Jubiläum",
+   "stil": "classical oil painting from the 17th century: rich velvet and lace clothing, warm candle light from the side, dark brown background, visible brush strokes and fine craquelure, dignified but still with their own smiles."
+  },
+  {
+   "id": "titelbild",
+   "name": "Titelbild",
+   "kurz": "Mode-Shooting in Knallfarben",
+   "passt_zu": "Magazin, Firmen",
+   "stil": "striking fashion magazine cover shoot: bold colour-blocked designer outfits in cobalt blue, hot pink, orange and emerald with strong shapes, saturated tangerine seamless backdrop, crisp hard studio flash with clear graphic shadows on the wall, glossy high-end retouching but real skin texture, playful confident energy."
+  },
+  {
+   "id": "stadion",
+   "name": "Im Stadion",
+   "kurz": "Das Siegerteam",
+   "passt_zu": "Anstoß, Kinder",
+   "stil": "realistic sports photo: everyone in plain red football jerseys without any print, golden confetti falling, the boy or front person holds a simple golden cup, floodlit stadium at night behind them."
+  },
+  {
+   "id": "gamer",
+   "name": "Gaming-Avatar",
+   "kurz": "Figuren im Stream",
+   "passt_zu": "Live-Stream, Teens",
+   "stil": "glossy stylised 3D game avatars of the group with slightly large heads, colourful hoodies and headsets, in a streaming room with purple and cyan LED light, floating hearts and star shapes."
+  },
+  {
+   "id": "crew",
+   "name": "Über den Wolken",
+   "kurz": "Als Flugzeug-Crew",
+   "passt_zu": "Nächster Halt, Jugendweihe",
+   "stil": "realistic travel photo: the group as a cheerful flight crew in navy uniforms with orange scarves and plain caps, on the airfield in front of a white aeroplane without any markings, golden sunset sky."
+  },
+  {
+   "id": "papier",
+   "name": "Papierwelt",
+   "kurz": "Aus Papier gebastelt",
+   "passt_zu": "Baby loading, Taufe",
+   "stil": "handmade layered paper cut and felt illustration: the group as charming paper figures with recognisable faces and hair, pastel hills, hanging moon, clouds and stars on threads, soft real shadows between the layers."
+  },
+  {
+   "id": "figur",
+   "name": "Actionfigur",
+   "kurz": "In der Spielzeug-Box",
+   "passt_zu": "Messe, Firmen, Geburtstag",
+   "stil": "realistic product photo of one large toy blister package without any print: the group as detailed collectible action figures with recognisable faces, standing side by side behind clear plastic, small accessories such as a camera, a coffee cup and a laptop in separate moulded slots, plain turquoise cardboard."
+  },
+  {
+   "id": "gruender",
+   "name": "Gründerzeit",
+   "kurz": "Foto von 1900",
+   "passt_zu": "Jubiläum, Firmen",
+   "stil": "formal black and white company photo from about 1900: stiff collars, waistcoats, long dresses, brick workshop with large windows and belts in the background, long exposure softness, warm brown toned paper."
+  },
+  {
+   "id": "nachrichten",
+   "name": "Nachrichten-Team",
+   "kurz": "Live im Studio",
+   "passt_zu": "Breaking News, Firmen",
+   "stil": "realistic TV still: the group as news presenters in smart business clothes behind a glass desk, blue and red studio with big blurred screens that show only abstract shapes, no writing anywhere."
+  },
+  {
+   "id": "album70",
+   "name": "70er-Album",
+   "kurz": "Vergilbtes Sofortbild",
+   "passt_zu": "Polaroid, Geburtstag, Hochzeit",
+   "stil": "authentic 1970s instant photo: corduroy, wide collars, knitted vests and patterned dresses, wood panelling and an orange lamp in the background, faded warm colours, soft flash, slight colour shift. No white frame."
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vorschau</title>
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:800;font-style:normal;font-display:swap;src:url(f/big-shoulders-display-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:600;font-style:normal;font-display:swap;src:url(f/big-shoulders-display-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:400;font-style:normal;font-display:swap;src:url(f/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600;font-style:normal;font-display:swap;src:url(f/inter-tight-latin-600-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#070b18;--navy:#0f1a3a;--red:#e1251b;--brand:#e1251b;--white:#f5f7fb;--steel:#8b97b8}
+.screen{width:1920px;height:1080px;position:relative;overflow:hidden;color:var(--white);font-family:'Inter Tight';
+  background:linear-gradient(90deg,rgba(7,11,24,.92) 0%,rgba(7,11,24,.6) 45%,rgba(7,11,24,.15) 100%),url(bg_news.webp) center/cover}
+.screen::before{content:"";position:absolute;inset:0;opacity:0;
+  background-image:radial-gradient(circle,#9fb2ff 1.4px,transparent 1.6px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 50% at 70% 40%,#000,transparent 75%)}
+.abs{position:absolute}
+.cond{font-family:'Big Shoulders Display';font-weight:800;text-transform:none}
+.bug{position:absolute;top:50px;left:64px;display:flex;align-items:center;gap:18px}
+.logo{width:180px;height:72px;border:2px dashed rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:20px;color:rgba(255,255,255,.8);border-radius:6px}
+.live{position:absolute;top:58px;right:64px;display:flex;align-items:center;gap:20px;font-size:30px;font-weight:600}
+.live b{background:var(--red);padding:8px 18px 8px 16px;border-radius:4px;font-family:'Big Shoulders Display';font-weight:800;font-size:34px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.live b::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:92px;display:flex;background:var(--white);color:var(--ink);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.ticker .k{background:var(--red);color:#fff;font-family:'Big Shoulders Display';font-weight:800;font-size:44px;display:flex;align-items:center;padding:0 34px 0 64px;clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+.ticker .t{flex:1;display:flex;align-items:center;font-size:32px;font-weight:600;white-space:nowrap;padding-left:30px;overflow:hidden}
+.ticker .t span{opacity:.45;margin:0 22px}
+.onair{position:absolute;border-radius:14px;background:linear-gradient(#ff3b2f,#b3140c);color:#fff;font-family:'Big Shoulders Display';font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 10px #1b1b22,0 0 0 13px #3a3a48,0 0 80px rgba(255,40,30,.7),0 0 200px rgba(255,40,30,.4);text-shadow:0 0 20px rgba(255,255,255,.7)}
+.btn{position:absolute;display:flex;align-items:center;gap:20px;justify-content:center;background:var(--white);color:var(--ink);font-weight:600;font-size:36px;border-radius:8px}
+.btn::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(225,37,27,.25)}
+.vf i{position:absolute;width:70px;height:70px;border-color:#fff;border-style:solid;opacity:.9}
+.ticker .t>div{display:flex;animation:tick 8s linear infinite}
+.ticker .t>div>p{padding-right:22px}
+.hole{position:absolute;background-color:#555}
+.print{background:linear-gradient(160deg,#121d44,#070b18)}
+.lower{position:absolute;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lower .a{background:var(--red);font-family:'Big Shoulders Display';font-weight:800;font-size:30px;padding:6px 20px;align-self:flex-start}
+.lower .b{background:var(--white);color:var(--ink);font-family:'Big Shoulders Display';font-weight:800;font-size:54px;padding:6px 24px 10px}
+.spinner{position:absolute;border-radius:50%;border:10px solid rgba(255,255,255,.15);border-top-color:var(--red)}
+.tally{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+#print-einzel::before,#print-einzel::after{display:none!important}</style><!--e-->
+<script src="welt.js"></script><script src="ablauf.js"></script>
+<script>FX={p:[],sw:.08};</script></head><body>
+
+
+<!-- WELCOME -->
+<div class="screen" id="welcome"><div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div><div class="abs" style="left:-40px;top:190px;width:1500px;height:270px;background:var(--red);clip-path:polygon(60px 0,100% 0,calc(100% - 60px) 100%,0 100%);display:flex;align-items:center;padding-left:150px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:280px;color:#fff;white-space:nowrap">BREAKING</div><div class="abs" style="left:60px;top:440px;width:1060px;height:270px;background:var(--white);clip-path:polygon(60px 0,100% 0,calc(100% - 60px) 100%,0 100%);display:flex;align-items:center;padding-left:120px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:280px;color:var(--ink);white-space:nowrap">NEWS</div><div class="abs" style="left:1080px;top:440px;width:900px;height:130px;background:var(--ink);clip-path:polygon(29px 0,100% 0,calc(100% - 29px) 100%,0 100%);display:flex;align-items:center;padding-left:70px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:60px;color:#fff;white-space:nowrap"><span data-k="date">Weihnachtsfeier 2026</span></div><div class="abs" data-fit="1160" style="white-space:nowrap;left:122px;top:745px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:110px"><span data-k="name">Muster GmbH</span> ist auf Sendung</div><div class="btn anim-pulse" style="left:1400px;top:735px;width:400px;height:150px;font-size:48px;--p:1.03">Live gehen</div><div class="ticker" style="height:92px"><div class="k" style="font-size:43px">+++ NEWS</div><div class="t" style="font-size:32px"><div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div></div></div></div></div>
+
+<!-- READY -->
+<div class="screen" id="ready">
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div>
+  <div class="abs" style="left:356px;top:146px;width:1208px;height:808px;border:4px solid #26304f"></div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div><div class="vf">
+    <i style="left:330px;top:120px;border-width:5px 0 0 5px"></i><i style="left:1520px;top:120px;border-width:5px 5px 0 0"></i>
+    <i style="left:330px;top:910px;border-width:0 0 5px 5px"></i><i style="left:1520px;top:910px;border-width:0 5px 5px 0"></i></div>
+  <div class="tally anim-blink" style="left:1700px;top:300px"></div>
+  <div class="abs cond" style="left:1580px;top:350px;width:320px;text-align:center;font-size:84px;line-height:.9">Bereit für<br>Ihre Szene?</div>
+  <div class="btn anim-pulse" style="left:1610px;top:600px;width:260px;height:90px;font-size:30px;--p:1.04">Tippen</div>
+  <div class="abs" style="left:64px;top:300px;width:250px;font-size:26px;line-height:1.5;color:var(--steel)">Kamera 1<br><span style="color:#fff;font-weight:600;font-size:34px">Ins Bild treten.</span></div>
+  <div class="ticker" style="height:80px"><div class="k" style="font-size:38px">+++ LIVE</div><div class="t" style="font-size:28px">Gleich sehen alle Ihr Foto<span>+++</span>Kinn hoch, Schultern zurück<span>+++</span>Und Action</div></div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="screen" id="countdown">
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div>
+  <div class="abs" style="left:356px;top:146px;width:1208px;height:808px;border:4px solid #26304f"></div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div><div class="vf">
+    <i style="left:330px;top:120px;border-width:5px 0 0 5px"></i><i style="left:1520px;top:120px;border-width:5px 5px 0 0"></i>
+    <i style="left:330px;top:910px;border-width:0 0 5px 5px"></i><i style="left:1520px;top:910px;border-width:0 5px 5px 0"></i></div>
+  <div class="abs" style="left:330px;top:965px;font-weight:600;font-size:26px;display:flex;gap:14px;align-items:center"><span class="tally" style="position:static;width:18px;height:18px"></span>REC</div>
+  <div class="abs cond" style="left:1580px;top:270px;width:320px;text-align:center;font-size:56px;font-weight:600;color:var(--steel)">On Air in</div>
+  <div class="abs cond" style="left:1580px;top:320px;width:320px;height:420px;text-align:center;font-size:400px;line-height:1"><span class="cd" style="width:320px;height:420px"><i>3</i><i>2</i><i>1</i></span></div>
+  <div class="abs" style="left:64px;top:300px;width:250px;font-size:26px;line-height:1.5;color:var(--steel)">Kamera 1<br><span style="color:#fff;font-weight:600;font-size:34px">Bitte lächeln.</span></div>
+  <div class="ticker" style="height:80px"><div class="k" style="font-size:38px">+++ LIVE</div><div class="t" style="font-size:28px">Gleich sehen alle Ihr Foto<span>+++</span>Kinn hoch, Schultern zurück<span>+++</span>Und Action</div></div>
+</div>
+
+<!-- RELEASE -->
+<div class="screen" id="release">
+  <div class="abs" style="inset:0;background:rgba(245,247,251,.9)"></div>
+  <div class="abs" style="left:0;right:0;top:400px;text-align:center"><span class="cond" style="background:var(--red);color:#fff;font-size:200px;padding:0 50px">AUFGENOMMEN</span></div>
+</div>
+
+<!-- PROCESSING -->
+<div class="screen" id="processing">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(7,11,24,.85),rgba(7,11,24,.45))"></div>
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div>
+  <div class="spinner anim-spin" style="left:860px;top:230px;width:200px;height:200px;animation-duration:1s"></div>
+  <div class="abs cond" style="left:0;right:0;top:500px;text-align:center;font-size:120px">Wird gesendet<span class="dots" style="display:inline-block;width:80px;text-align:left"></span></div>
+  <div class="abs" style="left:0;right:0;top:650px;text-align:center;font-size:32px;color:#c9d2ea">Ihr Beitrag geht gleich on air.</div>
+  <div class="ticker" style="height:92px"><div class="k" style="font-size:43px">+++ NEWS</div><div class="t" style="font-size:32px"><div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div></div></div></div>
+</div>
+
+<!-- PREVIEW -->
+<div class="screen" id="preview">
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div>
+  <div class="abs ph" data-i="1" id="previewPhoto" style="left:360px;top:150px;width:1200px;height:800px;box-shadow:0 40px 80px rgba(0,0,0,.6)"></div>
+  <div class="lower" style="left:400px;top:820px"><div class="a">EXKLUSIV</div><div class="b">Erste Bilder vom Abend</div></div>
+  <div class="ticker" style="height:92px"><div class="k" style="font-size:43px">+++ NEWS</div><div class="t" style="font-size:32px"><div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div></div></div></div>
+</div>
+
+<!-- SHARE -->
+<div class="screen" id="share">
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:16</span><b>LIVE</b></div>
+  <div class="abs ph" data-i="1" id="sharePhoto" style="left:110px;top:170px;width:1060px;height:707px;box-shadow:0 40px 80px rgba(0,0,0,.6)"></div>
+  <div class="lower" style="left:150px;top:770px"><div class="a">EXKLUSIV</div><div class="b">Die Stars des Abends</div></div>
+  <div class="abs cond" style="left:1290px;top:190px;font-size:110px;line-height:.9;width:560px">Ihre Story<br>ist online.</div>
+  <div class="abs" style="left:1294px;top:420px;font-size:30px;color:#c9d2ea">Scannen und Foto sichern.</div>
+  <div class="abs" style="left:1294px;top:490px;width:300px;height:300px;background:#fff;padding:26px;border-radius:6px"><div id="shareQR" style="width:248px;height:248px"><img class="qrimg" src="qr.svg" style="width:100%;height:100%;display:block"></div></div>
+  <div class="btn" style="left:1294px;top:840px;width:300px;height:90px;font-size:32px">Fertig</div>
+  <div class="ticker" style="height:80px"><div class="k" style="font-size:37px">+++ NEWS</div><div class="t" style="font-size:28px"><div><div style="display:flex;align-items:center"><p>Neues Foto im Umlauf</p><span>+++</span><p>Quote steigt</p><span>+++</span><p>Nächster Gast bitte vor die Kamera</p><span>+++</span><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert</p><span>+++</span></div><div style="display:flex;align-items:center"><p>Neues Foto im Umlauf</p><span>+++</span><p>Quote steigt</p><span>+++</span><p>Nächster Gast bitte vor die Kamera</p><span>+++</span><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert</p><span>+++</span></div></div></div></div>
+</div>
+
+<!-- PRINTING -->
+<div class="screen" id="printing">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(7,11,24,.85),rgba(7,11,24,.45))"></div>
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div>
+  <div class="spinner anim-spin" style="left:860px;top:230px;width:200px;height:200px;animation-duration:1s"></div>
+  <div class="abs cond" style="left:0;right:0;top:500px;text-align:center;font-size:120px">Druckfrisch<span class="dots" style="display:inline-block;width:80px;text-align:left"></span></div>
+  <div class="abs" style="left:0;right:0;top:650px;text-align:center;font-size:32px;color:#c9d2ea">Ihre Sonderausgabe wird gedruckt. Gleich unten abholen.</div>
+  <div class="ticker" style="height:92px"><div class="k" style="font-size:43px">+++ NEWS</div><div class="t" style="font-size:32px"><div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div><div style="display:flex;align-items:center"><p><span data-k="name" style="opacity:1;margin:0">Muster GmbH</span> feiert das Jahr</p><span>+++</span><p>Team übertrifft alle Erwartungen</p><span>+++</span><p>Fotobox meldet Rekordandrang</p><span>+++</span><p>Buffet eröffnet</p><span>+++</span><p>Tanzfläche gut gefüllt</p><span>+++</span></div></div></div></div>
+</div>
+
+<!-- KAMERA -->
+<div class="screen" id="camera_not_connected">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(7,11,24,.85),rgba(7,11,24,.45))"></div>
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div>
+  <div class="abs" style="left:0;right:0;top:330px;text-align:center"><span style="background:var(--red);font-family:'Big Shoulders Display';font-weight:800;font-size:44px;padding:10px 26px">SENDEPAUSE</span></div>
+  <div class="abs cond" style="left:0;right:0;top:420px;text-align:center;font-size:140px;line-height:.9">Wir sind gleich<br>wieder für Sie da.</div>
+  <div class="abs" style="left:0;right:0;top:720px;text-align:center;font-size:32px;color:#c9d2ea">Die Kamera ist nicht verbunden. Bitte sagen Sie dem Team Bescheid.</div>
+</div>
+
+<!-- AUFGABE -->
+<div class="screen" id="aufgabe">
+  <div class="bug"><div class="logo" data-logo>IHR LOGO</div></div><div class="live"><span>20:15</span><b>LIVE</b></div>
+  <div class="abs" style="left:120px;top:230px;background:var(--red);padding:12px 26px;font-family:'Big Shoulders Display';font-weight:800;font-size:44px">REDAKTIONSAUFTRAG</div>
+  <div class="abs cond" style="left:116px;top:320px;width:1500px;height:420px;display:flex;align-items:center;font-size:130px;line-height:.92" data-k="task">Das Team-Foto für die Karriereseite – bitte seriös!</div>
+  <div class="btn" style="left:122px;top:800px;width:380px;height:100px">Los geht’s</div>
+  <div class="ticker" style="height:92px"><div class="k" style="font-size:43px">+++ AUFTRAG</div><div class="t" style="font-size:32px"><div><div style="display:flex;align-items:center"><p>Neue Fotoaufgabe eingegangen</p><span>+++</span><p>Bitte umsetzen</p><span>+++</span><p>Die Redaktion dankt</p><span>+++</span></div><div style="display:flex;align-items:center"><p>Neue Fotoaufgabe eingegangen</p><span>+++</span><p>Bitte umsetzen</p><span>+++</span><p>Die Redaktion dankt</p><span>+++</span></div></div></div></div>
+</div>
+
+<!-- DRUCK EINZEL -->
+<div class="screen print" id="print-einzel" style="width:1800px;height:1200px;background:var(--ink)"><div class="hole ph" data-f="xmas.webp" data-pos="center 24%" style="position:absolute;left:0px;top:0px;width:1800px;height:900px;"></div><div class="abs" style="left:50px;top:46px;display:flex;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:54px"><span style="background:var(--red);padding:14px 26px">LIVE</span></div><div class="abs "  style="left:0;top:900px;width:1800px;height:300px;background:var(--white)"></div><div class="abs" style="left:-40px;top:860px;width:900px;height:130px;background:var(--red);clip-path:polygon(30px 0,100% 0,calc(100% - 30px) 100%,0 100%);display:flex;align-items:center;padding-left:100px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:112px;color:#fff;white-space:nowrap">BREAKING NEWS</div><div class="abs" data-fit="1290" data-sp="{name} in Feierlaune|{name} gibt das Buffet frei|{name} tanzt bis zum Schluss|{name}: Stimmung steigt weiter" style="white-space:nowrap;left:60px;top:1010px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:124px;color:var(--ink)"><span data-k="name">Muster GmbH</span> in Feierlaune</div><div class="abs "  style="left:64px;top:1136px;font-size:40px;line-height:1;font-weight:600;color:#3b4667"><span data-k="date">Sommerfest 2027</span></div><div class="logo" data-logo style="position:absolute;right:60px;top:950px;width:330px;height:200px;font-size:34px;color:#3b4667;border-color:#3b4667">IHR LOGO</div></div>
+
+<!-- DRUCK STREIFEN -->
+<div class="screen print" id="print-streifen" style="width:1200px;height:1800px">
+  <div class="strip" style="position:absolute;left:0;top:0;width:600px;height:1800px">
+    <div class="hole ph" data-i="0" style="left:30px;top:30px;width:540px;height:405px"></div>
+    <div class="hole ph" data-i="1" style="left:30px;top:455px;width:540px;height:405px"></div>
+    <div class="hole ph" data-i="2" style="left:30px;top:880px;width:540px;height:405px"></div>
+    <div class="abs "  style="left:0;top:1310px;width:600px;height:490px;background:var(--white)"></div><div class="abs" style="left:-20px;top:1330px;width:560px;height:110px;background:var(--red);clip-path:polygon(25px 0,100% 0,calc(100% - 25px) 100%,0 100%);display:flex;align-items:center;padding-left:50px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:80px;color:#fff;white-space:nowrap">BREAKING NEWS</div><div class="abs" data-fit="540" style="white-space:nowrap;left:30px;top:1465px;font-family:'Big Shoulders Display';font-weight:800;line-height:1;font-size:120px;color:var(--ink)"><span data-k="name">Muster GmbH</span></div><div class="abs "  style="left:32px;top:1600px;font-size:34px;font-weight:600;color:#3b4667"><span data-k="date">Weihnachtsfeier 2026</span></div><div class="logo" data-logo style="position:absolute;left:30px;top:1670px;width:240px;height:100px;color:#3b4667;border-color:#3b4667">IHR LOGO</div>
+  </div>
+</div>
+<script>(function(){const s=document.querySelector('#print-streifen .strip');const c=s.cloneNode(true);c.style.left='600px';s.parentNode.appendChild(c);})();</script>
+</body></html>

@@ -1,0 +1,11 @@
+.env
+*.env
+__pycache__/
+qr/
+qr_*.png
+.hochgeladen_*
+.aktuelles_event
+*.zip
+gaestebuch_daten/
+box/ki-test/*.png
+box/ki-test/ergebnis.html

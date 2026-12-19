@@ -1,0 +1,187 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vorschau</title>
+<style>
+@font-face{font-family:'Bungee';font-weight:400;font-style:normal;font-display:swap;src:url(f/bungee-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:500;font-style:normal;font-display:swap;src:url(f/archivo-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:800;font-style:normal;font-display:swap;src:url(f/archivo-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--deep:#0b1240;--blue:#1d2b8f;--coral:#ff5a36;--sun:#ffc83d;--mint:#4ff0c2;--lilac:#9b7bff;--white:#f4f1ff}
+.screen{width:1920px;height:1080px;position:relative;overflow:hidden;color:var(--white);font-family:'Archivo';font-weight:500;
+  background:url(bg_space.webp) center/cover}
+.abs{position:absolute}
+.bungee{font-family:'Bungee'}
+.stars i{position:absolute;border-radius:50%;background:#fff}
+.tw{position:absolute}
+.launch{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a6c,var(--coral) 45%,#c8341a 100%);
+  box-shadow:0 18px 0 #8f2210,0 30px 40px rgba(0,0,0,.45),inset 0 -10px 20px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;
+  font-family:'Bungee';color:#fff;text-align:center;line-height:1}
+.ring{position:absolute;border-radius:50%;background:#14206b;box-shadow:inset 0 6px 0 rgba(255,255,255,.08)}
+.chip{position:absolute;padding:14px 26px;border-radius:40px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);font-size:26px;font-weight:800;letter-spacing:.04em}
+.porthole{position:absolute;border-radius:60px;background:linear-gradient(145deg,#c9d0ee,#6d78a8 50%,#3b4580);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 4px 0 rgba(255,255,255,.6)}
+.rivet{position:absolute;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8a93c2 60%,#454f88)}
+.lamp{width:70px;height:70px;border-radius:50%;margin:0 auto 26px;background:#1a2466;box-shadow:inset 0 4px 10px rgba(0,0,0,.6)}
+.lamp.on{background:radial-gradient(circle at 40% 35%,#fff7cf,var(--sun) 50%,#e09a00);box-shadow:0 0 30px var(--sun),0 0 70px rgba(255,200,61,.5)}
+.bgflip{position:absolute;inset:0;background:url(bg_space.webp) center/cover;transform:scaleX(-1)}
+.hole{position:absolute;background-color:#555}
+.panel{position:absolute;border-radius:40px;background:rgba(11,18,64,.78);box-shadow:inset 0 0 0 3px rgba(79,240,194,.35),0 30px 60px rgba(0,0,0,.4)}
+.orbit{position:absolute;border-radius:50%;border:4px dashed rgba(255,255,255,.35)}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(-14deg)}50%{transform:translateY(-22px) rotate(-12deg)}}
+@keyframes flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.25)}}
+#print-einzel::before,#print-einzel::after{display:none!important}</style><!--e-->
+<script src="welt.js"></script><script src="ablauf.js"></script>
+<script>FX={p:['stars']};</script></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="rocket" viewBox="0 0 200 430">
+  <path d="M68 318 Q100 440 132 318Z" fill="#ffc83d"/><path d="M82 318 Q100 395 118 318Z" fill="#ff5a36"/>
+  <path d="M58 236 L8 330 Q30 320 62 314Z" fill="#ff5a36"/><path d="M142 236 L192 330 Q170 320 138 314Z" fill="#c8341a"/>
+  <path d="M100 10 C152 60 162 170 150 322 L50 322 C38 170 48 60 100 10Z" fill="#f4f1ff"/>
+  <path d="M100 10 C152 60 162 170 150 322 L118 322 C130 170 124 70 100 10Z" fill="#cfc8f2"/>
+  <path d="M100 10 C124 34 137 62 143 92 L57 92 C63 62 76 34 100 10Z" fill="#ff5a36"/>
+  <rect x="50" y="292" width="100" height="30" rx="6" fill="#9b7bff"/>
+  <circle cx="100" cy="160" r="38" fill="#1d2b8f"/><circle cx="100" cy="160" r="27" fill="#4ff0c2"/><circle cx="91" cy="151" r="8" fill="#fff" opacity=".8"/>
+  <path d="M100 318 L100 290" stroke="#1d2b8f" stroke-width="6" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="planet" viewBox="0 0 800 800">
+  <clipPath id="pc"><circle cx="400" cy="400" r="300"/></clipPath>
+  <ellipse cx="400" cy="400" rx="390" ry="90" fill="none" stroke="#ffc83d" stroke-width="34" transform="rotate(-18 400 400)" stroke-dasharray="1240 1300" stroke-dashoffset="620"/>
+  <g clip-path="url(#pc)"><rect width="800" height="800" fill="#9b7bff"/>
+   <rect y="210" width="800" height="70" fill="#7f5cf0"/><rect y="330" width="800" height="40" fill="#b9a2ff"/><rect y="440" width="800" height="90" fill="#7f5cf0"/><rect y="580" width="800" height="40" fill="#b9a2ff"/>
+   <circle cx="560" cy="520" r="300" fill="#2b1a7a" opacity=".28"/></g>
+  <ellipse cx="400" cy="400" rx="390" ry="90" fill="none" stroke="#ffc83d" stroke-width="34" transform="rotate(-18 400 400)" stroke-dasharray="1240 1300" stroke-dashoffset="-20"/>
+ </symbol>
+ <symbol id="twinkle" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z" fill="#ffc83d"/></symbol>
+ <symbol id="moon" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#d9d6f0"/><circle cx="130" cy="140" r="40" fill="#bdb8e0"/><circle cx="250" cy="250" r="60" fill="#bdb8e0"/><circle cx="270" cy="110" r="22" fill="#bdb8e0"/><clipPath id="mc"><circle cx="200" cy="200" r="200"/></clipPath><circle cx="320" cy="320" r="200" fill="#6d66a8" opacity=".25" clip-path="url(#mc)"/></symbol>
+</defs></svg>
+
+<!-- 1 START -->
+
+<!-- WELCOME -->
+<div class="screen" id="welcome">
+  <svg class="abs" style="left:180px;top:330px;animation:fly 2s ease-in-out infinite" width="300" height="645"><use href="#rocket"/></svg>
+  <svg class="tw anim-tw" style="left:560px;top:150px;animation-delay:-0s" width="60" height="60"><use href="#twinkle"/></svg><svg class="tw anim-tw" style="left:1500px;top:170px;animation-delay:-1s" width="90" height="90"><use href="#twinkle"/></svg><svg class="tw anim-tw" style="left:1500px;top:330px;animation-delay:-0.5s" width="40" height="40"><use href="#twinkle"/></svg>
+  <div class="chip" style="left:640px;top:200px;color:var(--mint)"><span class="anim-blink">●</span> Startbereit</div>
+  <div class="abs bungee" style="left:620px;top:270px;font-size:170px;line-height:.92;color:var(--sun);text-shadow:0 10px 0 #c8341a">Mission<br><span data-k="name">Leon</span></div>
+  <div class="abs" style="left:630px;top:620px;font-size:40px;font-weight:800;max-width:700px;line-height:1.2">Der Kommandant wird <span data-k="age">6</span>.<br><span style="font-weight:500;opacity:.8">Bitte zur Fotokapsel. Helm auf!</span></div>
+  <div class="ring" style="left:620px;top:745px;width:280px;height:280px"></div>
+  <div class="launch anim-pulse" style="left:640px;top:755px;width:240px;height:240px;font-size:40px;--p:1.06">Start</div>
+  <div class="abs" style="left:940px;top:830px;font-size:34px;font-weight:800;line-height:1.2">Drück den roten Knopf<br><span style="font-weight:500;opacity:.8">und schau in die Kamera.</span></div>
+</div>
+
+<!-- READY -->
+<div class="screen" id="ready">
+  <div class="porthole" style="left:318px;top:108px;width:1284px;height:884px"></div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px;border-radius:0"></div>
+  <div class="rivets"></div>
+  <div class="abs" style="left:360px;top:44px;width:1200px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.08em">FOTOKAPSEL BEREIT</div>
+  <div class="ring" style="left:1615px;top:380px;width:250px;height:250px"></div>
+  <div class="launch anim-pulse" style="left:1632px;top:390px;width:216px;height:216px;font-size:36px;--p:1.07">Start</div>
+  <div class="abs" style="left:1600px;top:660px;width:280px;text-align:center;font-size:28px;font-weight:800;line-height:1.3;text-shadow:0 2px 10px #0b1240,0 0 4px #0b1240">Tippen für<br>den Countdown</div>
+  <div class="abs" style="left:60px;top:250px;width:220px;padding:40px 0 14px;border-radius:30px;background:#0b1240;box-shadow:inset 0 0 0 4px #2a3ab8">
+    <div class="lamp"></div><div class="lamp"></div><div class="lamp"></div>
+    <div style="text-align:center;font-weight:800;font-size:22px;letter-spacing:.06em;margin-top:10px;color:var(--mint)">ZÜNDUNG</div></div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="screen" id="countdown">
+  <div class="porthole" style="left:318px;top:108px;width:1284px;height:884px"></div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="rivets"></div>
+  <div class="abs" style="left:60px;top:250px;width:220px;padding:40px 0 14px;border-radius:30px;background:#0b1240;box-shadow:inset 0 0 0 4px #2a3ab8">
+    <div class="lamp on"></div><div class="lamp on" style="animation:cd2 3s linear both;opacity:0"></div><div class="lamp on" style="animation:cd3 3s linear both;opacity:0"></div>
+    <div style="text-align:center;font-weight:800;font-size:22px;letter-spacing:.06em;margin-top:10px;color:var(--mint)">ZÜNDUNG</div></div>
+  <div class="abs bungee" style="left:1620px;top:250px;width:280px;text-align:center;font-size:60px;color:var(--mint)">T–</div>
+  <div class="abs bungee" style="left:1620px;top:300px;width:280px;height:340px;text-align:center;font-size:330px;line-height:1;color:var(--sun);text-shadow:0 12px 0 #c8341a"><span class="cd" style="width:280px;height:340px"><i>3</i><i>2</i><i>1</i></span></div>
+  <div class="abs" style="left:360px;top:44px;width:1200px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.08em">STARTFREIGABE ERTEILT</div>
+</div>
+
+<!-- RELEASE -->
+<div class="screen" id="release">
+  <div class="abs" style="inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,200,61,.95),rgba(255,90,54,.85) 45%,rgba(11,18,64,.2) 80%)"></div>
+  <div class="abs bungee" style="left:0;right:0;top:390px;text-align:center;font-size:220px;color:#fff;text-shadow:0 14px 0 #c8341a">Lift-off!</div>
+</div>
+
+<!-- PROCESSING -->
+<div class="screen" id="processing">
+  <svg class="tw anim-tw" style="left:300px;top:200px;animation-delay:-0s" width="60" height="60"><use href="#twinkle"/></svg><svg class="tw anim-tw" style="left:1600px;top:800px;animation-delay:-1s" width="70" height="70"><use href="#twinkle"/></svg>
+  <div class="orbit" style="left:760px;top:180px;width:400px;height:400px"></div>
+  <div class="abs anim-spin" style="left:760px;top:180px;width:400px;height:400px"><svg class="abs" style="left:-40px;top:150px" width="80" height="172"><use href="#rocket"/></svg></div>
+  <div class="abs bungee" style="left:0;right:0;top:640px;text-align:center;font-size:90px;color:var(--sun);text-shadow:0 8px 0 #c8341a">Funkspruch läuft<span class="dots" style="display:inline-block;width:120px;text-align:left"></span></div>
+  <div class="abs" style="left:0;right:0;top:790px;text-align:center;font-size:36px;font-weight:800">Dein Foto wird zur Erde gefunkt.</div>
+</div>
+
+<!-- PREVIEW -->
+<div class="screen" id="preview">
+  <div class="porthole" style="left:318px;top:108px;width:1284px;height:884px"></div>
+  <div class="abs ph" data-i="1" id="previewPhoto" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="rivets"></div>
+  <div class="abs bungee" style="left:360px;top:30px;width:1200px;text-align:center;font-size:60px;color:var(--sun)">Bild empfangen!</div>
+  <svg class="abs " style="left:1640px;top:300px;transform:rotate(20deg)" width="180" height="387"><use href="#rocket"/></svg>
+  <svg class="tw anim-tw" style="left:140px;top:300px;animation-delay:-0s" width="70" height="70"><use href="#twinkle"/></svg><svg class="tw anim-tw" style="left:200px;top:700px;animation-delay:-1s" width="50" height="50"><use href="#twinkle"/></svg>
+</div>
+
+<!-- SHARE -->
+<div class="screen" id="share" style="background:none">
+  <div class="bgflip"></div>
+  <div class="abs bungee" style="left:160px;top:90px;font-size:96px;color:var(--sun);text-shadow:0 8px 0 #c8341a">Mission erfüllt!</div>
+  <div class="abs" style="left:170px;top:240px;width:1000px;height:670px;border-radius:40px;padding:18px;background:var(--mint);box-shadow:0 30px 60px rgba(0,0,0,.45)">
+    <div class="ph" data-i="1" id="sharePhoto" style="width:964px;height:634px;border-radius:26px"></div></div>
+  <svg class="abs anim-bob" style="left:1740px;top:40px" width="120" height="258"><use href="#rocket"/></svg>
+  <div class="abs" style="left:1300px;top:330px;font-size:42px;font-weight:800;line-height:1.2;width:520px">Foto zur Erde funken:<br><span style="font-weight:500;opacity:.8">Scannen und speichern.</span></div>
+  <div class="abs" style="left:1300px;top:480px;width:330px;height:330px;border-radius:40px;background:#fff;padding:34px;box-shadow:0 0 0 12px rgba(79,240,194,.35),0 0 0 26px rgba(79,240,194,.12)"><div id="shareQR" style="width:262px;height:262px"><img class="qrimg" src="qr.svg" style="width:100%;height:100%;display:block"></div></div>
+  <div class="abs bungee" style="left:1300px;top:880px;width:330px;height:100px;border-radius:60px;background:var(--coral);box-shadow:0 10px 0 #8f2210;display:flex;align-items:center;justify-content:center;font-size:38px">Landen</div>
+  <svg class="tw anim-tw" style="left:1700px;top:560px;animation-delay:-0s" width="70" height="70"><use href="#twinkle"/></svg>
+</div>
+
+<!-- PRINTING -->
+<div class="screen" id="printing">
+  <svg class="abs" style="left:860px;top:150px;animation:fly 1s ease-in-out infinite" width="200" height="430"><use href="#rocket"/></svg>
+  <div class="abs bungee" style="left:0;right:0;top:640px;text-align:center;font-size:90px;color:var(--sun);text-shadow:0 8px 0 #c8341a">Landeanflug<span class="dots" style="display:inline-block;width:120px;text-align:left"></span></div>
+  <div class="abs" style="left:0;right:0;top:790px;text-align:center;font-size:36px;font-weight:800">Dein Foto wird gedruckt. Gleich unten abholen!</div>
+  <svg class="tw anim-tw" style="left:300px;top:200px;animation-delay:-0s" width="60" height="60"><use href="#twinkle"/></svg><svg class="tw anim-tw" style="left:1600px;top:300px;animation-delay:-1s" width="70" height="70"><use href="#twinkle"/></svg>
+</div>
+
+<!-- KAMERA -->
+<div class="screen" id="camera_not_connected">
+  <div class="panel" style="left:460px;top:300px;width:1000px;height:440px"></div>
+  <div class="abs bungee" style="left:460px;top:360px;width:1000px;text-align:center;font-size:96px;color:var(--sun)">Houston …</div>
+  <div class="abs" style="left:460px;top:520px;width:1000px;text-align:center;font-size:38px;font-weight:800;line-height:1.35">… wir haben ein Kamera-Problem.<br><span style="font-weight:500;opacity:.85">Bitte hol einen Erwachsenen vom Team.</span></div>
+</div>
+
+<!-- AUFGABE -->
+<div class="screen" id="aufgabe">
+  <div class="panel" style="left:360px;top:180px;width:1200px;height:680px"></div>
+  <div class="chip" style="left:830px;top:220px;color:var(--mint)">Geheimauftrag</div>
+  <div class="abs bungee" style="left:460px;top:320px;width:1000px;height:420px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:80px;line-height:1.05;color:var(--sun);text-shadow:0 6px 0 #c8341a" data-k="task">Alle machen die Astronauten-Pose!</div>
+  <div class="abs bungee" style="left:795px;top:900px;width:330px;height:100px;border-radius:60px;background:var(--coral);box-shadow:0 10px 0 #8f2210;display:flex;align-items:center;justify-content:center;font-size:38px">Los!</div>
+  <svg class="abs " style="left:120px;top:400px;transform:rotate(-14deg)" width="180" height="387"><use href="#rocket"/></svg>
+</div>
+
+<!-- DRUCK EINZEL -->
+<div class="screen print" id="print-einzel" style="width:1800px;height:1200px;background:url(bg_space.webp) center/cover">
+  <div class="abs " style="left:60px;top:54px;width:1680px;height:930px;border-radius:90px;background:linear-gradient(160deg,#dfe5ff,#8b95d6);box-shadow:0 20px 60px #0008"><div class="hole ph" data-f="kids.webp" data-pos="center 20%" style="left:34px;top:34px;width:1612px;height:862px;position:absolute;border-radius:62px"></div></div>
+  <div class="abs " style="left:92px;top:86px;width:24px;height:24px;border-radius:50%;background:#5c67b0;box-shadow:inset 3px 3px 5px #fff8"></div>
+  <div class="abs " style="left:1684px;top:86px;width:24px;height:24px;border-radius:50%;background:#5c67b0;box-shadow:inset 3px 3px 5px #fff8"></div>
+  <div class="abs " style="left:92px;top:928px;width:24px;height:24px;border-radius:50%;background:#5c67b0;box-shadow:inset 3px 3px 5px #fff8"></div>
+  <div class="abs " style="left:1684px;top:928px;width:24px;height:24px;border-radius:50%;background:#5c67b0;box-shadow:inset 3px 3px 5px #fff8"></div><svg class="abs" style="left:70px;top:620px;transform:rotate(14deg)" width="252" height="542"><use href="#rocket"/></svg><div class="abs bungee" data-fit="960" style="white-space:nowrap;left:350px;top:914px;font-size:140px;line-height:1;color:var(--sun);-webkit-text-stroke:22px #0b1240;paint-order:stroke fill">MISSION <span data-k="name">Leon</span></div>
+  <div class="abs " style="left:366px;top:1082px;font-size:54px;font-weight:800;color:#fff">Kommandant wird <span data-k="age">6</span>. Start geglückt!</div>
+  <div class="abs bungee" style="right:70px;top:810px;width:300px;height:300px;border-radius:50%;background:var(--coral);border:16px solid #fff;display:flex;align-items:center;justify-content:center;font-size:180px;line-height:1;transform:rotate(8deg)"><span data-k="age">6</span></div>
+</div>
+
+<!-- DRUCK STREIFEN -->
+<div class="screen print" id="print-streifen" style="width:1200px;height:1800px">
+  <div class="strip" style="position:absolute;left:0;top:0;width:600px;height:1800px">
+    <div class="hole ph" data-i="0" style="left:30px;top:30px;width:540px;height:405px;box-shadow:0 0 0 8px var(--mint)"></div>
+    <div class="hole ph" data-i="1" style="left:30px;top:455px;width:540px;height:405px;box-shadow:0 0 0 8px var(--mint)"></div>
+    <div class="hole ph" data-i="2" style="left:30px;top:880px;width:540px;height:405px;box-shadow:0 0 0 8px var(--mint)"></div>
+    <svg class="abs" style="left:240px;top:1320px" width="120" height="258"><use href="#rocket"/></svg>
+    <div class="abs bungee" style="left:0;right:0;top:1590px;text-align:center;font-size:64px;line-height:.95;color:var(--sun);text-shadow:0 5px 0 #c8341a">Mission<br><span data-k="name">Leon</span></div>
+  </div>
+</div>
+<script>
+function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+document.querySelectorAll('.rivets').forEach(el=>{let h='';const L=318,T=108,W=1284,H=884,m=20;
+ for(let k=0;k<=12;k++){const x=L+60+k*(W-120)/12;h+=`<i class="rivet" style="left:${x-9}px;top:${T+m-9}px"></i><i class="rivet" style="left:${x-9}px;top:${T+H-m-9}px"></i>`}
+ for(let k=0;k<=8;k++){const y=T+60+k*(H-120)/8;h+=`<i class="rivet" style="left:${L+m-9}px;top:${y-9}px"></i><i class="rivet" style="left:${L+W-m-9}px;top:${y-9}px"></i>`}
+ el.innerHTML=h});
+(function(){const s=document.querySelector('#print-streifen .strip');const c=s.cloneNode(true);c.style.left='600px';s.parentNode.appendChild(c);})();
+</script>
+</body></html>

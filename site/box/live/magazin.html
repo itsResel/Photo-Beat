@@ -1,0 +1,148 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vorschau</title>
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:900;font-style:normal;font-display:swap;src:url(f/bodoni-moda-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-weight:400;font-style:italic;font-display:swap;src:url(f/bodoni-moda-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-weight:700;font-style:italic;font-display:swap;src:url(f/bodoni-moda-latin-700-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:400;font-style:normal;font-display:swap;src:url(f/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600;font-style:normal;font-display:swap;src:url(f/inter-tight-latin-600-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#c8102e;--ink:#111;--paper:#f6f3ee;--stone:#b9b0a5}
+.screen{width:1920px;height:1080px;position:relative;overflow:hidden;color:#fff;font-family:'Inter Tight';background:url(bg_studio.webp) center/cover}
+.abs{position:absolute}
+.mast{font-family:'Bodoni Moda';font-weight:900;letter-spacing:-.04em;line-height:.8;white-space:nowrap}
+.it{font-family:'Bodoni Moda';font-style:italic;font-weight:400}
+.cl{font-weight:600;line-height:1.15}
+.cl em{display:block;font-family:'Bodoni Moda';font-style:italic;font-weight:700;font-size:1.5em;line-height:1;color:var(--red)}
+.issue{font-size:20px;letter-spacing:.08em;font-weight:600}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:600;font-size:34px;letter-spacing:.02em}
+.crop i{position:absolute;width:60px;height:60px;border:0 solid rgba(255,255,255,.85)}
+.logo{border:2px dashed rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;color:rgba(255,255,255,.85)}
+.hole{position:absolute;background-color:#555}
+.print{background:var(--paper);color:var(--ink)}
+.flashbar{position:absolute;left:0;right:0;height:3px;background:var(--red)}
+@keyframes sweepx{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.barcode{background:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 5px,#111 5px 6px,transparent 6px 9px,#111 9px 13px,transparent 13px 15px)}
+#print-einzel::before,#print-einzel::after{display:none!important}</style><!--e-->
+<script src="welt.js"></script><script src="ablauf.js"></script>
+<script>FX={p:['flashes'],n:.8};</script>
+</head><body>
+
+<!-- WELCOME -->
+<div class="screen" id="welcome">
+  <div class="abs mast" style="left:90px;top:70px;font-size:300px;color:#fff" data-k="name">MUSTER</div>
+  <div class="abs issue" style="left:100px;top:330px;width:1100px;display:flex;justify-content:space-between;border-top:2px solid #fff;padding-top:12px"><span>DIE AUSGABE ZUR <span data-k="date">DEZEMBER 2026</span></span><span>NR. 01</span></div>
+  <div class="abs cl" style="left:100px;top:430px;width:560px;font-size:34px"><em>Exklusiv:</em>Das Team, wie man es noch nie gesehen hat.</div>
+  <div class="abs cl" style="left:100px;top:640px;width:560px;font-size:28px;color:#f1ece5">Gesucht: das Covergesicht des Abends. Bewerbung vor der Kamera.</div>
+  <div class="abs it" style="left:760px;top:430px;width:560px;font-size:150px;line-height:.9;color:#fff">Ihr<br>Cover-<br>shooting.</div>
+  <div class="btn anim-pulse" style="left:100px;top:820px;width:460px;height:110px;--p:1.03">Shooting starten</div>
+  <div class="abs logo" data-logo style="left:1540px;top:900px;width:220px;height:90px">IHR LOGO</div>
+</div>
+
+<!-- READY -->
+<div class="screen" id="ready">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.35)"></div>
+  <div class="abs mast" style="left:360px;top:12px;font-size:130px" data-k="name">MUSTER</div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="crop"><i style="left:300px;top:90px;border-width:4px 0 0 4px"></i><i style="left:1560px;top:90px;border-width:4px 4px 0 0"></i><i style="left:300px;top:950px;border-width:0 0 4px 4px"></i><i style="left:1560px;top:950px;border-width:0 4px 4px 0"></i></div>
+  <div class="abs it" style="left:1610px;top:360px;width:290px;font-size:84px;line-height:.95">Pose,<br>bitte.</div>
+  <div class="btn anim-pulse" style="left:1620px;top:580px;width:250px;height:86px;font-size:28px;--p:1.05">Tippen</div>
+  <div class="abs cl" style="left:40px;top:380px;width:280px;font-size:26px"><em>Cover-</em>kandidatin oder Kandidat: Sie.</div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="screen" id="countdown">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.35)"></div>
+  <div class="abs mast" style="left:360px;top:12px;font-size:130px" data-k="name">MUSTER</div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="crop"><i style="left:300px;top:90px;border-width:4px 0 0 4px"></i><i style="left:1560px;top:90px;border-width:4px 4px 0 0"></i><i style="left:300px;top:950px;border-width:0 0 4px 4px"></i><i style="left:1560px;top:950px;border-width:0 4px 4px 0"></i></div>
+  <div class="abs mast" style="left:1600px;top:300px;width:300px;height:420px;text-align:center;font-size:420px;line-height:1;color:var(--red)"><span class="cd" style="width:300px;height:420px"><i>3</i><i>2</i><i>1</i></span></div>
+  <div class="abs it" style="left:1600px;top:760px;width:300px;text-align:center;font-size:40px">Licht. Pose.<br>Klick.</div>
+  <div class="abs cl" style="left:40px;top:380px;width:280px;font-size:26px"><em>Kinn</em>leicht nach vorn, Schultern locker.</div>
+</div>
+
+<!-- RELEASE -->
+<div class="screen" id="release">
+  <div class="abs" style="inset:0;background:rgba(255,255,255,.92)"></div>
+  <div class="abs it" style="left:0;right:0;top:330px;text-align:center;font-size:280px;line-height:1;color:var(--ink)">Cover!</div>
+  <div class="abs" style="left:860px;right:860px;top:680px;height:6px;background:var(--red)"></div>
+</div>
+
+<!-- PROCESSING -->
+<div class="screen" id="processing">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.45)"></div>
+  <div class="abs mast" style="left:0;right:0;top:220px;text-align:center;font-size:190px" data-k="name">MUSTER</div>
+  <div class="abs it" style="left:0;right:0;top:470px;text-align:center;font-size:110px">In der Retusche<span class="dots" style="display:inline-block;width:80px;text-align:left"></span></div>
+  <div class="abs" style="left:610px;width:700px;top:660px;height:4px;background:rgba(255,255,255,.25);overflow:hidden"><div style="width:100%;height:100%;background:var(--red);animation:sweepx 2s ease-in-out infinite"></div></div>
+  <div class="abs" style="left:0;right:0;top:700px;text-align:center;font-size:28px">Die Redaktion wählt das beste Licht.</div>
+</div>
+
+<!-- PREVIEW -->
+<div class="screen" id="preview">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.35)"></div>
+  <div class="abs ph" data-i="1" id="previewPhoto" style="left:360px;top:150px;width:1200px;height:800px;box-shadow:0 40px 80px rgba(0,0,0,.5)"></div>
+  <div class="abs mast" style="left:360px;top:12px;font-size:130px" data-k="name">MUSTER</div>
+  <div class="abs cl" style="left:1600px;top:380px;width:290px;font-size:30px"><em>Cover-</em>verdächtig. Gleich geht’s in Druck.</div>
+</div>
+
+<!-- SHARE -->
+<div class="screen" id="share">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.3)"></div>
+  <div class="abs" style="left:110px;top:60px;width:1080px;height:960px;background:var(--paper);box-shadow:0 40px 80px rgba(0,0,0,.5)"></div>
+  <div class="abs mast" style="left:150px;top:90px;font-size:190px;color:var(--ink)" data-k="name">MUSTER</div>
+  <div class="abs issue" style="left:150px;top:250px;width:1000px;display:flex;justify-content:space-between;color:var(--ink);border-top:2px solid var(--ink);padding-top:10px"><span data-k="date">DEZEMBER 2026</span><span>SONDERAUSGABE</span></div>
+  <div class="ph" data-i="1" id="sharePhoto" style="position:absolute;left:150px;top:300px;width:1000px;height:667px"></div>
+  <div class="abs it" style="left:1290px;top:170px;font-size:120px;line-height:.9">Sie sind<br>auf dem<br>Cover.</div>
+  <div class="abs" style="left:1294px;top:520px;font-size:28px">Ihre Ausgabe zum Mitnehmen:</div>
+  <div class="abs" style="left:1294px;top:580px;width:280px;height:280px;background:#fff;padding:24px"><div id="shareQR" style="width:232px;height:232px"><img class="qrimg" src="qr.svg" style="width:100%;height:100%;display:block"></div></div>
+  <div class="btn" style="left:1294px;top:900px;width:280px;height:90px;font-size:30px">Fertig</div>
+</div>
+
+<!-- PRINTING -->
+<div class="screen" id="printing">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.45)"></div>
+  <div class="abs mast" style="left:0;right:0;top:220px;text-align:center;font-size:190px" data-k="name">MUSTER</div>
+  <div class="abs it" style="left:0;right:0;top:470px;text-align:center;font-size:110px">Ab in den Druck<span class="dots" style="display:inline-block;width:80px;text-align:left"></span></div>
+  <div class="abs" style="left:610px;width:700px;top:660px;height:4px;background:rgba(255,255,255,.25);overflow:hidden"><div style="width:100%;height:100%;background:var(--red);animation:sweepx 2s ease-in-out infinite"></div></div>
+  <div class="abs" style="left:0;right:0;top:700px;text-align:center;font-size:28px">Ihre Sonderausgabe liegt gleich unten im Fach.</div>
+</div>
+
+<!-- KAMERA -->
+<div class="screen" id="camera_not_connected">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.55)"></div>
+  <div class="abs it" style="left:0;right:0;top:340px;text-align:center;font-size:150px;line-height:1">Kurze Umbaupause.</div>
+  <div class="abs" style="left:0;right:0;top:560px;text-align:center;font-size:30px;line-height:1.5">Die Kamera ist nicht verbunden.<br>Bitte geben Sie dem Team Bescheid.</div>
+</div>
+
+<!-- AUFGABE -->
+<div class="screen" id="aufgabe">
+  <div class="abs" style="inset:0;background:rgba(20,18,16,.4)"></div>
+  <div class="abs issue" style="left:120px;top:200px;color:#fff"><span style="background:var(--red);padding:8px 16px">REDAKTIONS-BRIEFING</span></div>
+  <div class="abs it" style="left:116px;top:270px;width:1400px;height:480px;display:flex;align-items:center;font-size:120px;line-height:1" data-k="task">Und jetzt bitte gar nicht seriös.</div>
+  <div class="btn" style="left:120px;top:820px;width:380px;height:100px">Los geht’s</div>
+</div>
+
+<!-- DRUCK EINZEL -->
+<div class="screen print" id="print-einzel" style="width:1800px;height:1200px;background:var(--paper)">
+  <div class="hole ph" data-f="buero.webp" data-pos="center 14%" style="left:0px;top:250px;width:1800px;height:950px;"></div>
+  <div class="abs mast" data-fit="1430" style="white-space:nowrap;left:60px;top:38px;font-size:330px;line-height:.8;color:var(--red)"><span data-k="name">MUSTER</span></div>
+  <div class="abs " style="right:64px;top:56px;text-align:right;font-size:34px;line-height:1.5;color:var(--ink);font-weight:600"><span data-k="date">JUNI 2027</span><br>Sonderausgabe<br>Nr. 01</div>
+  <div class="abs " style="left:0;right:0;top:860px;height:340px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82))"></div>
+  <div class="abs " style="left:64px;top:972px;font-family:'Bodoni Moda';font-style:italic;font-weight:700;font-size:100px;line-height:1;color:#fff">Das Team des Jahres</div>
+  <div class="abs " data-sp="Exklusiv: So sieht gute Laune aus|Exklusiv: Das Büro bleibt heute leer|Geständnis: Wir waren am Buffet|Im Test: Wer lacht am lautesten?" style="left:70px;top:1082px;font-size:46px;font-weight:600;color:#fff">Exklusiv: So sieht gute Laune aus</div>
+  <div class="abs " style="right:60px;bottom:56px;width:250px;height:150px;background:#fff;padding:16px"><div class="barcode" style="width:100%;height:100%"></div></div>
+</div>
+
+<!-- DRUCK STREIFEN -->
+<div class="screen print" id="print-streifen" style="width:1200px;height:1800px">
+  <div class="strip" style="position:absolute;left:0;top:0;width:600px;height:1800px">
+    <div class="abs mast" style="left:30px;top:40px;font-size:120px;color:var(--ink)" data-k="name">MUSTER</div>
+    <div class="abs issue" style="left:32px;top:150px;width:540px;color:var(--ink);font-size:16px;border-top:2px solid var(--ink);padding-top:8px" data-k="date">DEZEMBER 2026</div>
+    <div class="hole ph" data-i="0" style="left:30px;top:200px;width:540px;height:405px"></div>
+    <div class="hole ph" data-i="1" style="left:30px;top:625px;width:540px;height:405px"></div>
+    <div class="hole ph" data-i="2" style="left:30px;top:1050px;width:540px;height:405px"></div>
+    <div class="abs cl" style="left:30px;top:1490px;width:540px;font-size:30px;color:var(--ink)"><em>Exklusiv:</em>Die Gesichter des Abends.</div>
+    <div class="abs" style="left:400px;top:1680px;width:170px;height:80px;background:#fff;padding:10px"><div class="barcode" style="width:100%;height:100%"></div></div>
+  </div>
+</div>
+<script>(function(){const s=document.querySelector('#print-streifen .strip');const c=s.cloneNode(true);c.style.left='600px';s.parentNode.appendChild(c);})();</script>
+</body></html>

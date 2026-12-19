@@ -1,0 +1,31 @@
+# Fotobox – Zugang zu Cloudflare R2 (Galerie)
+# Diese Datei NIE weitergeben oder in einen Chat kopieren.
+# Werte direkt hinter dem = einfügen, ohne Anführungszeichen und ohne Leerzeichen.
+
+# Konto und Bucket (schon ausgefüllt)
+R2_ACCOUNT_ID=8205357161bb7b3e1ffc93e8a657eef2
+R2_BUCKET=photobeat-galerie
+# Bucket liegt in der EU, deshalb die .eu.-Adresse:
+R2_ENDPOINT=https://8205357161bb7b3e1ffc93e8a657eef2.eu.r2.cloudflarestorage.com
+
+# Aus dem API-Token (wird nur einmal angezeigt!)
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+
+# Galerie
+GALERIE_URL=https://galerie.photo-beat.de
+
+# Ordner, in den Breeze die fertigen Fotos speichert (vollständiger Pfad)
+BREEZE_ORDNER=
+
+# Drucker (Name wie in Windows unter Drucker & Scanner, leer = Standarddrucker)
+DRUCKER=
+
+# Box-Menü (erscheint, wenn Breeze beendet wird)
+BREEZE_EXE=
+MENUE_PIN=
+
+# KI-Bilder über OpenAI (gleiche Werte wie im KI-Server)
+OPENAI_API_KEY=
+KI_MODELL=gpt-image-2.5-sunburst
+KI_QUALITAET=medium

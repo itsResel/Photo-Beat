@@ -1,0 +1,175 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vorschau</title>
+<style>
+@font-face{font-family:'Rubik Mono One';font-weight:400;font-style:normal;font-display:swap;src:url(f/rubik-mono-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:500;font-style:normal;font-display:swap;src:url(f/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;font-style:normal;font-display:swap;src:url(f/inter-tight-latin-800-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#ff2d55;--vio:#8b5cff;--cy:#2de2ff;--ink:#0d0b14}
+.screen{width:1920px;height:1080px;position:relative;overflow:hidden;color:#fff;font-family:'Inter Tight';font-weight:500;background:url(bg_streamer.webp) center/cover}
+.abs{position:absolute}
+.mono{font-family:'Rubik Mono One';letter-spacing:-.01em}
+.dim{position:absolute;inset:0;background:rgba(13,11,20,.45)}
+.live{display:inline-flex;align-items:center;gap:12px;background:var(--red);padding:8px 20px;border-radius:8px;font-family:'Rubik Mono One';font-size:30px}
+.live::before{content:"";width:16px;height:16px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
+.pill{display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.6);padding:8px 18px;border-radius:8px;font-weight:800;font-size:30px}
+.frame{position:absolute;left:20px;top:20px;width:1880px;height:1040px;border-radius:26px;background:rgba(13,11,20,.78);box-shadow:0 0 0 4px var(--vio),0 0 70px rgba(139,92,255,.55);backdrop-filter:blur(2px)}
+.cam{position:absolute;left:352px;top:142px;width:1216px;height:816px;border-radius:10px;box-shadow:0 0 0 4px var(--cy),0 0 40px rgba(45,226,255,.5)}
+.bar{position:absolute;left:40px;top:40px;width:1840px;height:80px;display:flex;align-items:center;gap:20px;padding:0 20px;border-radius:14px;background:rgba(255,255,255,.06)}
+.side{position:absolute;left:1600px;width:280px;border-radius:16px;background:rgba(255,255,255,.06);padding:16px 18px}
+.side h4{font-family:'Rubik Mono One';font-size:15px;color:var(--cy);font-weight:400;margin-bottom:8px}
+.neon2{font-family:'Rubik Mono One';color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--vio),0 0 40px var(--vio),0 0 80px var(--vio)}
+.tube{border:6px solid #fff;border-radius:30px;box-shadow:0 0 10px #fff,0 0 30px var(--cy),inset 0 0 20px var(--cy),0 0 70px var(--cy)}
+@keyframes al1{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes al2{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@keyframes flame{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.25) translateY(-1px)}}
+@keyframes lit{0%{opacity:.15}100%{opacity:1}}
+.cdl{width:12px;height:30px;border-radius:3px;background:repeating-linear-gradient(135deg,#ff9ad5 0 5px,#fff 5px 10px);position:relative;margin-top:14px}
+.cdl::before{content:"";position:absolute;left:2px;top:-14px;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffd23f 40%,#ff7a00 80%);box-shadow:0 0 10px #ffb020;animation:flame .5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes chatscroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.chatin{animation:chatscroll 8s linear infinite}
+#ready .chatin,#countdown .chatin{animation:none}
+.chat{position:absolute;left:40px;top:150px;width:270px;height:800px;border-radius:18px;background:rgba(13,11,20,.82);padding:20px 18px;font-size:22px;line-height:1.35;overflow:hidden}
+.chat p{margin-bottom:14px}.chat b{font-weight:800}
+.emo{position:absolute;font-size:70px;animation:up 3s linear infinite;opacity:0}
+@keyframes up{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-520px) scale(1.1);opacity:0}}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--vio);border-radius:16px;font-family:'Rubik Mono One';font-size:40px;box-shadow:0 0 40px rgba(139,92,255,.7)}
+.hole{position:absolute;background-color:#555}
+.print{background:var(--ink)}
+.glitch{text-shadow:-5px 0 var(--cy),5px 0 var(--red)}
+#print-einzel::before,#print-einzel::after{display:none!important}</style><!--e-->
+<script src="welt.js"></script><script src="ablauf.js"></script>
+<script>FX={p:['emotes'],emo:['🎂','🎈','🥳','🎁','💜','🔥','🎉','😂']};</script>
+</head><body>
+
+<!-- WELCOME -->
+<div class="screen" id="welcome">
+  <div class="dim"></div>
+  <div class="abs" style="left:120px;top:110px;display:flex;gap:16px"><span class="live">LIVE</span><span class="pill">👁 1.337</span></div>
+  <div class="abs mono glitch" style="left:120px;top:250px;font-size:116px;line-height:.95">Stream<br>startet</div>
+  <div class="abs" style="left:126px;top:580px;font-size:52px;font-weight:800"><span data-k="name">Leon</span> ist <span data-k="age">13</span>. Der Chat ist bereit.</div>
+  <div class="btn anim-pulse" style="left:126px;top:720px;width:520px;height:120px">Go live</div>
+  <div class="chat" style="left:1560px;top:140px;height:820px;width:320px">
+    <p><b style="color:var(--cy)">nova_x:</b> HYPE 🔥</p>
+    <p><b style="color:#ffcf3f">gg_tim:</b> Happy Birthday!!</p>
+    <p><b style="color:var(--red)">mia.exe:</b> wann geht’s los</p>
+    <p><b style="color:#7dff9a">luca22:</b> 🎂🎂🎂</p>
+    <p><b style="color:var(--cy)">nova_x:</b> Kamera an!</p>
+    <p><b style="color:#ff9ad5">jojo:</b> W Party</p>
+    <p><b style="color:#ffcf3f">gg_tim:</b> POG</p>
+  </div>
+  <div class="abs tube anim-glow" style="left:900px;top:110px;width:600px;height:300px;--g0:.85"></div>
+  <div class="abs neon2 anim-glow" style="left:900px;top:150px;width:600px;text-align:center;font-size:84px;line-height:1.05;--g0:.8"><span data-k="name">Leon</span><br><span style="font-size:56px">LEVEL <span data-k="age">13</span></span></div>
+  <div class="abs" style="left:960px;top:480px;width:480px;height:270px;border-radius:16px;background:#000;box-shadow:0 0 0 10px #222,0 0 0 12px #444,0 30px 60px rgba(0,0,0,.6);overflow:hidden">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#2a0b5e,#0d0b14)"></div>
+    <div class="mono" style="position:absolute;left:0;right:0;top:80px;text-align:center;font-size:34px">STARTING SOON</div>
+    <div style="position:absolute;left:60px;right:60px;top:160px;height:12px;border-radius:6px;background:rgba(255,255,255,.15)"><div style="height:100%;border-radius:6px;background:var(--cy);animation:fill 4s linear infinite"></div></div></div>
+</div>
+
+<!-- READY -->
+<div class="screen" id="ready">
+  <div class="dim"></div>
+  <div class="frame"></div>
+  <div class="bar"><span class="live">LIVE</span><span class="mono" style="font-size:30px">🎂 <span data-k="name">Leon</span> wird <span data-k="age" style="color:var(--cy)">13</span> · Geburtstags-Stream</span><span class="pill" style="margin-left:auto">👁 1.337</span><span class="pill">⏱ 0:13:37</span></div>
+  <div class="cam"></div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="abs" style="left:380px;top:170px"></div>
+  <div class="chat" style="left:40px;top:142px;width:290px;height:816px"><div class="chatin"><p><b style="color:var(--cy)">nova_x:</b> sieht gut aus</p><p><b style="color:#ffcf3f">gg_tim:</b> Pose!!</p><p><b style="color:var(--red)">mia.exe:</b> 😂😂</p><p><b style="color:#7dff9a">luca22:</b> drück endlich</p><p><b style="color:#ff9ad5">jojo:</b> W Party</p><p><b style="color:var(--cy)">nova_x:</b> HAPPY BIRTHDAY</p><p><b style="color:#ffcf3f">gg_tim:</b> POG</p><p><b style="color:#7dff9a">luca22:</b> 🎂🎂</p><p><b style="color:var(--red)">mia.exe:</b> legendär</p><p><b style="color:#ff9ad5">jojo:</b> Clip das!</p><p><b style="color:var(--cy)">nova_x:</b> sieht gut aus</p><p><b style="color:#ffcf3f">gg_tim:</b> Pose!!</p><p><b style="color:var(--red)">mia.exe:</b> 😂😂</p><p><b style="color:#7dff9a">luca22:</b> drück endlich</p><p><b style="color:#ff9ad5">jojo:</b> W Party</p><p><b style="color:var(--cy)">nova_x:</b> HAPPY BIRTHDAY</p><p><b style="color:#ffcf3f">gg_tim:</b> POG</p><p><b style="color:#7dff9a">luca22:</b> 🎂🎂</p><p><b style="color:var(--red)">mia.exe:</b> legendär</p><p><b style="color:#ff9ad5">jojo:</b> Clip das!</p></div></div>
+  <div class="side" style="top:142px;height:230px"><h4>GEBURTSTAGS-ZIEL</h4><div style="font-weight:800;font-size:28px"><span data-k="age">13</span> / <span data-k="age">13</span> Kerzen</div><div class="candles" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:7px"></div></div>
+  <div class="side" style="top:390px;height:150px;overflow:hidden"><h4>ALERT</h4><div style="position:relative;height:90px;font-weight:800;font-size:26px;line-height:1.25"><div style="position:absolute;inset:0;animation:al1 8s steps(1) infinite">🎁 gg_tim schenkt <span data-k="age">13</span> Kerzen!</div><div style="position:absolute;inset:0;animation:al2 8s steps(1) infinite;opacity:0">🥳 mia.exe: Alles Gute, <span data-k="name">Leon</span>!</div></div></div>
+  <div class="side mono" style="top:560px;height:398px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;line-height:1.35;background:rgba(139,92,255,.25)"><div>🎂<br>Tippen<br>für<br><span style="color:var(--cy)">Clip</span></div></div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="screen" id="countdown">
+  <div class="dim"></div>
+  <div class="frame"></div>
+  <div class="bar"><span class="live">LIVE</span><span class="mono" style="font-size:30px">🎂 <span data-k="name">Leon</span> wird <span data-k="age" style="color:var(--cy)">13</span> · Geburtstags-Stream</span><span class="pill" style="margin-left:auto">👁 1.337</span><span class="pill">⏱ 0:13:37</span></div>
+  <div class="cam"></div>
+  <div class="abs ph" data-i="0" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="abs" style="left:380px;top:170px"><span class="live">REC</span></div>
+  <div class="chat" style="left:40px;top:142px;width:290px;height:816px"><div class="chatin"><p><b style="color:var(--cy)">nova_x:</b> sieht gut aus</p><p><b style="color:#ffcf3f">gg_tim:</b> Pose!!</p><p><b style="color:var(--red)">mia.exe:</b> 😂😂</p><p><b style="color:#7dff9a">luca22:</b> drück endlich</p><p><b style="color:#ff9ad5">jojo:</b> W Party</p><p><b style="color:var(--cy)">nova_x:</b> HAPPY BIRTHDAY</p><p><b style="color:#ffcf3f">gg_tim:</b> POG</p><p><b style="color:#7dff9a">luca22:</b> 🎂🎂</p><p><b style="color:var(--red)">mia.exe:</b> legendär</p><p><b style="color:#ff9ad5">jojo:</b> Clip das!</p><p><b style="color:var(--cy)">nova_x:</b> sieht gut aus</p><p><b style="color:#ffcf3f">gg_tim:</b> Pose!!</p><p><b style="color:var(--red)">mia.exe:</b> 😂😂</p><p><b style="color:#7dff9a">luca22:</b> drück endlich</p><p><b style="color:#ff9ad5">jojo:</b> W Party</p><p><b style="color:var(--cy)">nova_x:</b> HAPPY BIRTHDAY</p><p><b style="color:#ffcf3f">gg_tim:</b> POG</p><p><b style="color:#7dff9a">luca22:</b> 🎂🎂</p><p><b style="color:var(--red)">mia.exe:</b> legendär</p><p><b style="color:#ff9ad5">jojo:</b> Clip das!</p></div></div>
+  <div class="side" style="top:142px;height:230px"><h4>GEBURTSTAGS-ZIEL</h4><div style="font-weight:800;font-size:28px"><span data-k="age">13</span> / <span data-k="age">13</span> Kerzen</div><div class="candles" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:7px"></div></div>
+  <div class="side" style="top:390px;height:150px;overflow:hidden"><h4>ALERT</h4><div style="position:relative;height:90px;font-weight:800;font-size:26px;line-height:1.25"><div style="position:absolute;inset:0;animation:al1 8s steps(1) infinite">🎁 gg_tim schenkt <span data-k="age">13</span> Kerzen!</div><div style="position:absolute;inset:0;animation:al2 8s steps(1) infinite;opacity:0">🥳 mia.exe: Alles Gute, <span data-k="name">Leon</span>!</div></div></div>
+  <div class="side" style="top:560px;height:398px;background:rgba(255,45,85,.2)"><div class="mono" style="text-align:center;font-size:30px">CLIP IN</div><div class="mono glitch" style="position:absolute;left:0;right:0;top:60px;height:300px;text-align:center;font-size:260px;line-height:300px"><span class="cd" style="width:280px;height:300px"><i>3</i><i>2</i><i>1</i></span></div></div>
+</div>
+
+<!-- RELEASE -->
+<div class="screen" id="release">
+  <div class="abs" style="inset:0;background:#fff"></div>
+  <div class="abs mono" style="left:0;right:0;top:380px;text-align:center;font-size:220px;color:var(--vio)">CLIP IT!</div>
+</div>
+
+<!-- PROCESSING -->
+<div class="screen" id="processing">
+  <div class="dim" style="background:rgba(13,11,20,.75)"></div>
+  <div class="abs anim-spin" style="left:890px;top:250px;width:140px;height:140px;border-radius:50%;border:14px solid rgba(255,255,255,.15);border-top-color:var(--cy);animation-duration:1s"></div>
+  <div class="abs mono" style="left:0;right:0;top:470px;text-align:center;font-size:80px">Clip wird hochgeladen<span class="dots"></span></div>
+  <div class="abs" style="left:610px;width:700px;top:640px;height:16px;border-radius:8px;background:rgba(255,255,255,.15)"><div style="height:100%;border-radius:8px;background:linear-gradient(90deg,var(--vio),var(--cy));animation:fill 4s linear infinite"></div></div>
+</div>
+
+<!-- PREVIEW -->
+<div class="screen" id="preview">
+  <div class="dim"></div>
+  <div class="frame"></div>
+  <div class="bar"><span class="live">LIVE</span><span class="mono" style="font-size:30px">🎂 <span data-k="name">Leon</span> wird <span data-k="age" style="color:var(--cy)">13</span> · Geburtstags-Stream</span><span class="pill" style="margin-left:auto">👁 1.337</span><span class="pill">⏱ 0:13:37</span></div>
+  <div class="cam"></div>
+  <div class="abs ph" data-i="1" id="previewPhoto" style="left:360px;top:150px;width:1200px;height:800px"></div>
+  <div class="abs" style="left:380px;top:170px"><span class="pill">▶ REPLAY</span></div>
+  <div class="chat" style="left:40px;top:142px;width:290px;height:816px"><div class="chatin"><p><b style="color:var(--cy)">nova_x:</b> sieht gut aus</p><p><b style="color:#ffcf3f">gg_tim:</b> Pose!!</p><p><b style="color:var(--red)">mia.exe:</b> 😂😂</p><p><b style="color:#7dff9a">luca22:</b> drück endlich</p><p><b style="color:#ff9ad5">jojo:</b> W Party</p><p><b style="color:var(--cy)">nova_x:</b> HAPPY BIRTHDAY</p><p><b style="color:#ffcf3f">gg_tim:</b> POG</p><p><b style="color:#7dff9a">luca22:</b> 🎂🎂</p><p><b style="color:var(--red)">mia.exe:</b> legendär</p><p><b style="color:#ff9ad5">jojo:</b> Clip das!</p><p><b style="color:var(--cy)">nova_x:</b> sieht gut aus</p><p><b style="color:#ffcf3f">gg_tim:</b> Pose!!</p><p><b style="color:var(--red)">mia.exe:</b> 😂😂</p><p><b style="color:#7dff9a">luca22:</b> drück endlich</p><p><b style="color:#ff9ad5">jojo:</b> W Party</p><p><b style="color:var(--cy)">nova_x:</b> HAPPY BIRTHDAY</p><p><b style="color:#ffcf3f">gg_tim:</b> POG</p><p><b style="color:#7dff9a">luca22:</b> 🎂🎂</p><p><b style="color:var(--red)">mia.exe:</b> legendär</p><p><b style="color:#ff9ad5">jojo:</b> Clip das!</p></div></div>
+  <div class="side" style="top:142px;height:230px"><h4>GEBURTSTAGS-ZIEL</h4><div style="font-weight:800;font-size:28px"><span data-k="age">13</span> / <span data-k="age">13</span> Kerzen</div><div class="candles" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:7px"></div></div>
+  <div class="side" style="top:390px;height:150px;overflow:hidden"><h4>ALERT</h4><div style="position:relative;height:90px;font-weight:800;font-size:26px;line-height:1.25"><div style="position:absolute;inset:0;animation:al1 8s steps(1) infinite">🎁 gg_tim schenkt <span data-k="age">13</span> Kerzen!</div><div style="position:absolute;inset:0;animation:al2 8s steps(1) infinite;opacity:0">🥳 mia.exe: Alles Gute, <span data-k="name">Leon</span>!</div></div></div>
+  <div class="side mono" style="top:560px;height:398px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;line-height:1.35;background:rgba(139,92,255,.25)"><div>🎂<br>CLIP<br>DES<br><span style="color:var(--cy)">TAGES</span></div></div>
+</div>
+
+<!-- SHARE -->
+<div class="screen" id="share">
+  <div class="dim"></div>
+  <div class="abs" style="left:140px;top:150px;width:1020px;height:740px;border-radius:22px;background:var(--ink);box-shadow:0 0 0 5px var(--vio),0 0 60px rgba(139,92,255,.6)"></div>
+  <div class="abs ph" data-i="1" id="sharePhoto" style="left:160px;top:170px;width:980px;height:653px;border-radius:12px"></div>
+  <div class="abs" style="left:170px;top:832px;font-weight:800;font-size:34px">Top-Clip von <span data-k="name">Leon</span> · 💜 9.999</div>
+  <div class="abs mono" style="left:1240px;top:160px;font-size:82px;line-height:1.05">Clip<br>holen</div>
+  <div class="abs" style="left:1246px;top:380px;width:340px;height:340px;background:#fff;padding:26px;border-radius:20px"><div id="shareQR" style="width:288px;height:288px"><img class="qrimg" src="qr.svg" style="width:100%;height:100%;display:block"></div></div>
+  <div class="btn" style="left:1246px;top:780px;width:340px;height:110px;font-size:34px">Fertig</div>
+</div>
+
+<!-- PRINTING -->
+<div class="screen" id="printing">
+  <div class="dim" style="background:rgba(13,11,20,.75)"></div>
+  <div class="abs mono glitch" style="left:0;right:0;top:360px;text-align:center;font-size:110px">Loot wird gedruckt</div>
+  <div class="abs" style="left:0;right:0;top:540px;text-align:center;font-size:40px;font-weight:800">Gleich unten an der Box abholen.</div>
+  <div class="abs" style="left:810px;width:300px;top:640px;height:16px;border-radius:8px;background:rgba(255,255,255,.15)"><div style="height:100%;border-radius:8px;background:var(--cy);animation:fill 3s linear infinite"></div></div>
+</div>
+
+<!-- KAMERA -->
+<div class="screen" id="camera_not_connected">
+  <div class="abs" style="inset:0;background:#0d0b14"></div>
+  <div class="abs mono glitch" style="left:0;right:0;top:330px;text-align:center;font-size:150px">Stream offline</div>
+  <div class="abs" style="left:0;right:0;top:540px;text-align:center;font-size:40px;font-weight:800">Kamera nicht verbunden. Bitte Bescheid geben.</div>
+</div>
+
+<!-- AUFGABE -->
+<div class="screen" id="aufgabe">
+  <div class="dim" style="background:rgba(13,11,20,.6)"></div>
+  <div class="abs" style="left:310px;top:170px;width:1300px;height:640px;border-radius:24px;background:rgba(13,11,20,.85);box-shadow:0 0 0 5px var(--vio)"></div>
+  <div class="abs" style="left:350px;top:200px"><span class="pill" style="background:var(--vio)">CHAT-CHALLENGE</span></div>
+  <div class="abs mono" style="left:380px;top:290px;width:1160px;height:440px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:76px;line-height:1.15" data-k="task">Zeigt euren besten Gamer-Rage!</div>
+  <div class="btn" style="left:760px;top:870px;width:400px;height:110px">Annehmen</div>
+</div>
+
+<!-- DRUCK EINZEL -->
+<div class="screen print" id="print-einzel" style="width:1800px;height:1200px;background:var(--ink)"><div class="hole ph" data-f="kids.webp" data-pos="center 22%" style="position:absolute;left:24px;top:24px;width:1752px;height:940px;border-radius:18px"></div><div class="abs live"  style="left:60px;top:60px;font-size:40px;padding:14px 26px">LIVE</div><div class="abs "  style="left:24px;top:988px;width:1752px;height:188px;border-radius:18px;background:linear-gradient(90deg,#8b5cff,#5a2fd6 55%,#0b8fb0)"></div><div class="abs mono" data-fit="980" style="white-space:nowrap;left:70px;top:1010px;font-size:104px;line-height:1.1"><span data-k="name">Leon</span> LIVE</div><div class="abs "  style="right:70px;top:1022px;text-align:right;font-size:46px;font-weight:800;line-height:1.3">Level <span data-k="age">13</span><br><span style="font-weight:500"><span data-k="date">12.04.2027</span></span></div></div>
+
+<!-- DRUCK STREIFEN -->
+<div class="screen print" id="print-streifen" style="width:1200px;height:1800px">
+  <div class="strip" style="position:absolute;left:0;top:0;width:600px;height:1800px">
+    <div class="hole ph" data-i="0" style="left:30px;top:30px;width:540px;height:405px;box-shadow:0 0 0 5px var(--vio)"></div>
+    <div class="hole ph" data-i="1" style="left:30px;top:455px;width:540px;height:405px;box-shadow:0 0 0 5px var(--vio)"></div>
+    <div class="hole ph" data-i="2" style="left:30px;top:880px;width:540px;height:405px;box-shadow:0 0 0 5px var(--vio)"></div>
+    <div class="abs" style="left:0;right:0;top:1340px;text-align:center"><span class="live">LIVE</span></div>
+    <div class="abs mono" style="left:20px;right:20px;top:1440px;text-align:center;font-size:64px;line-height:1.1" data-k="name">Leon</div>
+    <div class="abs" style="left:0;right:0;top:1560px;text-align:center;font-weight:800;font-size:36px;color:var(--cy)" data-k="date">12.04.2027</div>
+  </div>
+</div>
+<script>(function(){const s=document.querySelector('#print-streifen .strip');const c=s.cloneNode(true);c.style.left='600px';s.parentNode.appendChild(c);})();</script>
+<script>(function(){const b=window.build;window.build=function(c){const r=b(c);const n=Math.max(1,Math.min(20,parseInt((c&&c.age)||13)||13));document.querySelectorAll('.candles').forEach(el=>{el.innerHTML='';for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cdl';el.appendChild(d);}});return r;};})();</script>
+</body></html>

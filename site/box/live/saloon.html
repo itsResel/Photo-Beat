@@ -1,0 +1,149 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vorschau</title>
+<style>
+@font-face{font-family:'Rye';font-weight:400;font-style:normal;font-display:swap;src:url(f/rye-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Special Elite';font-weight:400;font-style:normal;font-display:swap;src:url(f/special-elite-latin-400-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#e9d6ac;--ink:#3a2412;--red:#8e2a1a;--gold:#d9a441}
+.screen{width:1920px;height:1080px;position:relative;overflow:hidden;color:var(--ink);font-family:'Special Elite';background:url(bg_saloon.webp) center/cover}
+.abs{position:absolute}
+.rye{font-family:'Rye'}
+.dim{position:absolute;inset:0;background:rgba(30,15,5,.35)}
+.poster{position:absolute;background:var(--paper);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 80px rgba(120,70,20,.45)}
+.nail{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bbb,#444)}
+.star{position:absolute}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--red);color:var(--paper);font-family:'Rye';font-size:44px;border-radius:8px;box-shadow:0 8px 0 #561509,0 18px 30px rgba(0,0,0,.5)}
+.hole{position:absolute;background-color:#555}
+.print{background:var(--paper)}
+.sepia{filter:sepia(.5) contrast(1.05)}
+#print-einzel::before,#print-einzel::after{display:none!important}</style><!--e-->
+<script src="welt.js"></script><script src="ablauf.js"></script>
+<script>FX={p:['dust'],extra:['<div style="position:absolute;left:-200px;top:-250px;width:900px;height:900px;border-radius:50%;background:radial-gradient(rgba(255,170,60,.55),transparent 65%);--a0:.6;animation:fxflick 4s ease-in-out infinite"></div>']};</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="star" viewBox="0 0 100 100"><path d="M50 4 L61 36 L95 36 L68 56 L78 90 L50 70 L22 90 L32 56 L5 36 L39 36Z" fill="#d9a441" stroke="#7a5418" stroke-width="3"/><circle cx="50" cy="52" r="13" fill="#b8862c" stroke="#7a5418" stroke-width="2"/></symbol>
+</defs></svg>
+
+<!-- WELCOME -->
+<div class="screen" id="welcome">
+  <div class="dim"></div>
+  <div class="poster anim-sway" style="left:640px;top:60px;width:640px;height:940px;--a:1deg">
+    <div class="nail" style="left:309px;top:16px"></div>
+    <div class="rye" style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:96px;letter-spacing:.02em">GESUCHT</div>
+    <div style="position:absolute;left:0;right:0;top:200px;text-align:center;font-size:36px">am liebsten lächelnd</div>
+    <div style="position:absolute;left:120px;right:120px;top:250px;height:400px;border:6px solid var(--ink);background:url(wanted.webp) center 20%/cover;mix-blend-mode:multiply"></div>
+    <svg width="110" height="110" class="anim-spin" style="position:absolute;right:40px;top:560px;animation-duration:8s"><use href="#star"/></svg>
+    <div class="rye" style="position:absolute;left:20px;right:20px;top:670px;text-align:center;font-size:84px;line-height:1" data-k="name">Sarah</div>
+    <div style="position:absolute;left:0;right:0;top:790px;text-align:center;font-size:40px">BELOHNUNG: 1 FOTO</div>
+    <div style="position:absolute;left:0;right:0;top:850px;text-align:center;font-size:30px" data-k="date">31.12.2026</div>
+  </div>
+  <div class="abs rye" style="left:80px;top:200px;width:520px;font-size:62px;line-height:1.05;color:var(--paper);text-shadow:0 6px 20px #000">Willkommen im Saloon</div>
+  <div class="btn anim-pulse" style="left:100px;top:560px;width:440px;height:110px">Reinkommen</div>
+  <div class="abs rye" style="left:1360px;top:300px;width:480px;font-size:60px;line-height:1.15;color:var(--paper);text-shadow:0 6px 20px #000">Stell dich vor die Kamera, Fremder.</div>
+</div>
+
+<!-- READY -->
+<div class="screen" id="ready">
+  <div class="dim"></div>
+  <div class="poster" style="left:310px;top:20px;width:1300px;height:1040px"></div>
+  <div class="abs rye" style="left:310px;top:36px;width:1300px;text-align:center;font-size:90px;line-height:1">GESUCHT</div>
+  <div class="abs ph sepia" data-i="0" style="left:360px;top:150px;width:1200px;height:800px;box-shadow:0 0 0 6px var(--ink)"></div>
+  <div class="abs" style="left:310px;top:970px;width:1300px;text-align:center;font-size:52px">Tippen, Fremder</div>
+  <svg class="abs anim-bob" style="left:1660px;top:430px;--b:-14px" width="200" height="200"><use href="#star"/></svg>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="screen" id="countdown">
+  <div class="dim"></div>
+  <div class="poster" style="left:310px;top:20px;width:1300px;height:1040px"></div>
+  <div class="abs rye" style="left:310px;top:36px;width:1300px;text-align:center;font-size:90px;line-height:1">HIGH NOON</div>
+  <div class="abs ph sepia" data-i="0" style="left:360px;top:150px;width:1200px;height:800px;box-shadow:0 0 0 6px var(--ink)"></div>
+  <div class="abs" style="left:310px;top:970px;width:1300px;text-align:center;font-size:52px">Nicht bewegen …</div>
+  <div class="abs rye" style="left:1630px;top:330px;width:260px;height:360px;text-align:center;font-size:320px;line-height:360px;color:var(--gold);text-shadow:0 8px 0 #561509,0 0 30px #000"><span class="cd" style="width:260px;height:360px"><i>3</i><i>2</i><i>1</i></span></div>
+</div>
+
+<!-- RELEASE -->
+<div class="screen" id="release">
+  <div class="abs" style="inset:0;background:var(--paper)"></div>
+  <div class="abs rye" style="left:0;right:0;top:390px;text-align:center;font-size:200px">YEEHAW!</div>
+</div>
+
+<!-- PROCESSING -->
+<div class="screen" id="processing">
+  <div class="dim" style="background:rgba(30,15,5,.7)"></div>
+  <svg class="abs anim-spin" style="left:860px;top:230px;animation-duration:2s" width="200" height="200"><use href="#star"/></svg>
+  <div class="abs rye" style="left:0;right:0;top:490px;text-align:center;font-size:90px;color:var(--paper)">Der Sheriff prüft die Beweise<span class="dots"></span></div>
+</div>
+
+<!-- PREVIEW -->
+<div class="screen" id="preview">
+  <div class="dim"></div>
+  <div class="poster" style="left:310px;top:20px;width:1300px;height:1040px"></div>
+  <div class="abs rye" style="left:310px;top:36px;width:1300px;text-align:center;font-size:90px;line-height:1">GEFASST!</div>
+  <div class="abs ph sepia" data-i="1" id="previewPhoto" style="left:360px;top:150px;width:1200px;height:800px;box-shadow:0 0 0 6px var(--ink)"></div>
+  <div class="abs" style="left:310px;top:970px;width:1300px;text-align:center;font-size:52px">Belohnung: 1 Foto</div>
+</div>
+
+<!-- SHARE -->
+<div class="screen" id="share">
+  <div class="dim"></div>
+  <div class="poster" style="left:150px;top:50px;width:780px;height:980px;transform:rotate(-2deg)">
+    <div class="nail" style="left:379px;top:14px"></div>
+    <div class="rye" style="position:absolute;left:0;right:0;top:40px;text-align:center;font-size:100px">GESUCHT</div>
+    <div class="ph sepia" data-i="1" id="sharePhoto" style="position:absolute;left:60px;top:180px;width:660px;height:500px;box-shadow:0 0 0 6px var(--ink)"></div>
+    <div class="rye" style="position:absolute;left:20px;right:20px;top:710px;text-align:center;font-size:80px;line-height:1" data-k="name">Sarah</div>
+    <div style="position:absolute;left:0;right:0;top:820px;text-align:center;font-size:38px">BELOHNUNG: 1 FOTO</div>
+  </div>
+  <div class="abs rye" style="left:1060px;top:140px;font-size:80px;line-height:1.05;color:var(--paper);text-shadow:0 6px 20px #000">Steckbrief<br>mitnehmen</div>
+  <div class="abs" style="left:1066px;top:400px;width:340px;height:340px;background:var(--paper);padding:26px;border-radius:6px"><div id="shareQR" style="width:288px;height:288px"><img class="qrimg" src="qr.svg" style="width:100%;height:100%;display:block"></div></div>
+  <div class="btn" style="left:1066px;top:820px;width:340px;height:100px;font-size:40px">Fertig</div>
+</div>
+
+<!-- PRINTING -->
+<div class="screen" id="printing">
+  <div class="dim" style="background:rgba(30,15,5,.7)"></div>
+  <div class="abs rye" style="left:0;right:0;top:360px;text-align:center;font-size:110px;color:var(--paper)">Die Druckerpresse läuft</div>
+  <div class="abs" style="left:0;right:0;top:540px;text-align:center;font-size:44px;color:var(--paper)">Dein Steckbrief liegt gleich unten bereit.</div>
+</div>
+
+<!-- KAMERA -->
+<div class="screen" id="camera_not_connected">
+  <div class="dim" style="background:rgba(30,15,5,.75)"></div>
+  <div class="abs rye" style="left:0;right:0;top:340px;text-align:center;font-size:120px;color:var(--paper)">Saloon geschlossen</div>
+  <div class="abs" style="left:0;right:0;top:520px;text-align:center;font-size:44px;color:var(--paper)">Die Kamera ist nicht verbunden. Bitte Bescheid geben.</div>
+</div>
+
+<!-- AUFGABE -->
+<div class="screen" id="aufgabe">
+  <div class="dim"></div>
+  <div class="poster" style="left:360px;top:110px;width:1200px;height:760px;transform:rotate(1deg)"><div class="nail" style="left:589px;top:16px"></div></div>
+  <div class="abs rye" style="left:360px;top:160px;width:1200px;text-align:center;font-size:80px;transform:rotate(1deg)">BEFEHL VOM SHERIFF</div>
+  <div class="abs" style="left:460px;top:300px;width:1000px;height:480px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:84px;line-height:1.1;transform:rotate(1deg)" data-k="task">Alle machen ihr finsterstes Cowboy-Gesicht!</div>
+  <div class="btn" style="left:760px;top:920px;width:400px;height:110px">Verstanden</div>
+</div>
+
+<!-- DRUCK EINZEL -->
+<div class="screen print" id="print-einzel" style="width:1800px;height:1200px;background:radial-gradient(circle,#efdfba 40%,#cfae72 100%)">
+  <div class="abs " style="inset:30px;border:8px solid var(--ink)"></div>
+  <div class="abs " style="inset:48px;border:3px solid var(--ink)"></div>
+  <div class="abs rye" style="left:0;right:0;top:56px;text-align:center;font-size:190px;line-height:1.1;letter-spacing:.04em"><span style="color:#8e2a1a;font-size:.6em;vertical-align:.15em">★</span> GESUCHT <span style="color:#8e2a1a;font-size:.6em;vertical-align:.15em">★</span></div>
+  <div class="hole ph" data-f="steckbrief.webp" data-pos="center 20%" style="left:330px;top:268px;width:1140px;height:690px;box-shadow:0 0 0 10px var(--ink);mix-blend-mode:multiply"></div>
+  <div class="abs " data-sp="Beim/Tanzen/erwischt|Klaut/Herzen/und Chips|Buffet/komplett/geräumt|Singt/jeden/Refrain|Bleibt/bis zum/Schluss|Blinzelt/auf jedem/Foto|Schuldet/uns einen/Tanz" style="left:66px;top:430px;width:250px;white-space:nowrap;text-align:center;font-size:42px;line-height:1.35">Beim<br>Tanzen<br>erwischt</div>
+  <div class="abs " data-sp="Zuletzt/an der Bar/gesehen|Lacht/lauter als/erlaubt|Kommt nie/pünktlich|Kennt/keinen/Text|Ruft seit/Stunden:/noch eins!|Streitet/bis heute/alles ab|Flieht/vor dem/Abwasch" style="right:66px;top:430px;width:250px;white-space:nowrap;text-align:center;font-size:42px;line-height:1.35">Zuletzt<br>an der Bar<br>gesehen</div>
+  <div class="abs rye" data-fit="1000" style="white-space:nowrap;left:100px;top:980px;font-size:138px;line-height:1.1"><span data-k="name">Sarah</span></div>
+  <div class="abs " style="right:100px;top:994px;text-align:right;font-size:50px;line-height:1.3"><span data-sp="Belohnung: 1 Foto|Belohnung: 1 Tanz|Belohnung: 2 Chips|Belohnung: 1 Umarmung" style="color:var(--red)">Belohnung: 1 Foto</span><br><span data-k="date">12.06.2027</span></div>
+</div>
+
+<!-- DRUCK STREIFEN -->
+<div class="screen print" id="print-streifen" style="width:1200px;height:1800px">
+  <div class="strip" style="position:absolute;left:0;top:0;width:600px;height:1800px">
+    <div class="hole ph sepia" data-i="0" style="left:30px;top:30px;width:540px;height:405px;box-shadow:0 0 0 5px var(--ink)"></div>
+    <div class="hole ph sepia" data-i="1" style="left:30px;top:455px;width:540px;height:405px;box-shadow:0 0 0 5px var(--ink)"></div>
+    <div class="hole ph sepia" data-i="2" style="left:30px;top:880px;width:540px;height:405px;box-shadow:0 0 0 5px var(--ink)"></div>
+    <div class="abs rye" style="left:0;right:0;top:1330px;text-align:center;font-size:84px">GESUCHT</div>
+    <div class="abs rye" style="left:20px;right:20px;top:1450px;text-align:center;font-size:70px;line-height:1" data-k="name">Sarah</div>
+    <div class="abs" style="left:0;right:0;top:1560px;text-align:center;font-size:36px">BELOHNUNG: 1 FOTO</div>
+    <div class="abs" style="left:0;right:0;top:1620px;text-align:center;font-size:32px" data-k="date">31.12.2026</div>
+  </div>
+</div>
+<script>(function(){const s=document.querySelector('#print-streifen .strip');const c=s.cloneNode(true);c.style.left='600px';s.parentNode.appendChild(c);})();</script>
+</body></html>
