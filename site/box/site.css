@@ -762,7 +762,7 @@ form.anfrage .kachel:has(:checked){border-color:var(--tq);background:#e6f7f8}for
 /* Terminformular am Handy in vier kurzen Schritten */
 .teil{display:contents}
 .nur-handy,.fort{display:none!important}.termin-karte .ok{margin:0;padding:0 18px 26px;font-weight:700;font-size:18px}.termin-karte .ok:empty{display:none}
-.termin-karte.gesendet>:not(.ok){display:none!important}.termin-karte.gesendet .ok{padding:44px 24px;font-size:22px;text-align:center}
+.termin-karte.gesendet>:not(.ok){display:none!important}.termin-karte.gesendet .ok{padding:40px 28px;font-size:20px;line-height:1.45;text-align:left;white-space:pre-line}.ok-titel{display:block;font-size:1.25em;font-weight:900;margin-bottom:8px;line-height:1.2}.termin-karte.gesendet .ok{font-weight:600}
 @media (max-width:859px){
 form.anfrage.termin-karte,.tf,.tw{grid-template-columns:minmax(0,1fr)}
 .nur-gross{display:none}.nur-handy:not([hidden]){display:block!important}

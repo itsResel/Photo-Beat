@@ -1142,10 +1142,24 @@ async function mailSenden(env, betreff, text, o = {}) {
   } catch { return "Resend ist nicht erreichbar"; }
 }
 function anfrageMail(d, tag, vorgemerkt) {
-  const art = { baukasten: "Box gestaltet", firma: "Firmenanfrage" }[d.art] || "Kurze Anfrage";
+  const art = { baukasten: "Box gestaltet", firma: "Firmenanfrage" }[d.art] || "Private Anfrage";
   const datum = tag ? new Date(tag + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "noch kein Datum";
   const anlass = ["Hochzeit", "Geburtstag", "Kinder & Teens", "Kindergeburtstag", "Familienfest", "Familienfeste", "Mottoparty", "Firmenfeier", "Firmen", "Messe"].includes(d.anlass) ? d.anlass : "";
-  return [`Neue Fotobox-Anfrage: ${datum}`, [`Art: ${art}`, `Datum: ${datum}`, anlass ? `Anlass: ${anlass}` : null, d.geschenk ? `Code: ${d.code} (Fotoaufgaben geschenkt)` : null, !tag ? null : (vorgemerkt ? "Der Tag ist jetzt geblockt." : "Achtung: Der Tag war schon vergeben oder liegt zurück."), "", "Name, Kontakt und alle Details:", "https://photobeat-galerie.pages.dev/admin/anfragen"].filter((x) => typeof x === "string" && x !== null).join("\n")];
+  const kurz = (v) => (typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, 300) : "");
+  const zeilen = [["Datum", datum], ["Anlass", anlass], ["Art", art], ["Welten", kurz(d.welt)], ["Paket", kurz(d.paket)], ["Extras", kurz(d.highlights)], ["Summe", /^\d+$/.test(kurz(d.gesamt)) ? kurz(d.gesamt) + " €" : kurz(d.gesamt)], ["Code", d.geschenk ? `${kurz(d.code)} (Fotoaufgaben geschenkt)` : ""]].filter((z) => z[1]);
+  const status = !tag ? "" : vorgemerkt ? "Der Tag ist jetzt vorgemerkt." : "Achtung: Der Tag war schon vergeben oder liegt zurück.";
+  const link = "https://photobeat-galerie.pages.dev/admin/anfragen";
+  const text = [...zeilen.map((z) => `${z[0]}: ${z[1]}`), status, "", "Name, Kontakt und alle Details:", link].filter((x) => x !== null).join("\n");
+  const e = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const html = `<!doctype html><html><body style="margin:0;background:#eef1f2;font-family:Montserrat,Segoe UI,Arial,sans-serif;color:#0c0f10">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f2;padding:28px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:18px;overflow:hidden">
+<tr><td style="background:#0c0f10;padding:22px 28px"><span style="color:#7ad9dd;font-weight:800;font-size:13px;letter-spacing:.14em">PHOTO BEAT FOTOBOX</span></td></tr>
+<tr><td style="padding:28px 28px 8px"><div style="font-size:13px;color:#5b6468;font-weight:700">Neue Anfrage</div><div style="font-size:24px;font-weight:800;line-height:1.25;margin-top:4px">${e(datum)}</div>${status ? `<div style="margin-top:12px;display:inline-block;background:${vorgemerkt ? "#e3f6f6;color:#136f75" : "#fdecea;color:#9b2c1f"};font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px">${e(status)}</div>` : ""}</td></tr>
+<tr><td style="padding:14px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px">${zeilen.filter((z) => z[0] !== "Datum").map((z) => `<tr><td style="padding:9px 0;border-top:1px solid #e6eaeb;color:#5b6468;width:90px;vertical-align:top">${e(z[0])}</td><td style="padding:9px 0;border-top:1px solid #e6eaeb;font-weight:700">${e(z[1])}</td></tr>`).join("")}</table></td></tr>
+<tr><td style="padding:10px 28px 30px"><a href="${link}" style="display:inline-block;background:#2aafb5;color:#00191a;text-decoration:none;font-weight:800;font-size:15px;padding:14px 22px;border-radius:99px">Anfrage ansehen</a><div style="font-size:12px;color:#7a8387;margin-top:14px">Name und Kontakt stehen aus Datenschutzgründen nur in der Verwaltung.</div></td></tr>
+</table></td></tr></table></body></html>`;
+  return [`Neue Anfrage: ${datum}${anlass ? ` · ${anlass}` : ""}`, text, { html }];
 }
 
 async function anfrageApi(req, env) {
