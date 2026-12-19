@@ -1,6 +1,7 @@
 import re,os,glob,html,shutil
 from PIL import Image
-ALT='/tmp/spiegel/photo-beat.de/'; IMG='/home/claude/photobeat-galerie/site/foto/img/'; D='/home/claude/fotoneu/dist/'; K='/home/claude/fotoneu/assets/'
+HIER=os.path.dirname(os.path.abspath(__file__))+'/'; WURZEL=os.path.abspath(HIER+'../..')+'/'
+ALT=os.environ.get('PHOTOBEAT_SPIEGEL',HIER+'spiegel/photo-beat.de/').rstrip('/')+'/'; IMG=WURZEL+'site/foto/img/'; D=HIER+'dist/'; K=HIER+'assets/'
 shutil.rmtree(D,ignore_errors=True);os.makedirs(D);os.symlink(IMG[:-1],D+'img')
 for f in ['system.css','system.js','ui/cards.css','ui/ui.js','motion/motion.css','motion/motion.js','layout/layout.css','layout/layout.js','moments/moments.js','moments/lib.js','moments/index.json']:
     if os.path.exists(K+f):os.makedirs(os.path.dirname(D+'kit/'+f),exist_ok=True);shutil.copy(K+f,D+'kit/'+f)
@@ -8,7 +9,7 @@ for m in('pinned-chapters','picture-develops'):
     os.makedirs(D+'kit/moments/'+m)
     for x in('moment.js','moment.css','meta.json'):shutil.copy(K+f'moments/{m}/{x}',D+f'kit/moments/{m}/')
 os.makedirs(D+'fonts')
-for g in(500,700,900):shutil.copy(f'/home/claude/photobeat-galerie/site/box/fonts/montserrat-latin-{g}-normal.woff2',D+'fonts/')
+for g in(500,700,900):shutil.copy(WURZEL+f'site/box/fonts/montserrat-latin-{g}-normal.woff2',D+'fonts/')
 for f in('favicon.ico','favicon.png','apple-touch-icon.png','robots.txt'):shutil.copy(ALT+f,D+f)
 G={}
 for f in glob.glob(IMG+'*.webp'):
@@ -20,8 +21,8 @@ def bild(n,alt,sizes,cls='',extra='loading="lazy"',subj=''):
 PF='<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 LOGO='<img src="/img/element-5-300.webp" width="300" height="160" alt="Photo Beat">'
 HLOGO='<img src="/img/{0}" width="{1}" height="{2}" alt="Photo Beat">'
-CSS=open('/home/claude/fotoneu/src/seite.css').read()
-open(D+'seite.css','w').write(CSS);shutil.copy('/home/claude/fotoneu/src/seite.js',D+'seite.js')
+CSS=open(HIER+'src/seite.css').read()
+open(D+'seite.css','w').write(CSS);shutil.copy(HIER+'src/seite.js',D+'seite.js')
 AL=[('hochzeit','Ja gesagt','Trauungen, Paare und Feiern','photobeat_hochzeit4','Brautpaar eng umarmt unter einem alten Baum','Hochzeitsfotos'),
  ('people','Gesichter','Porträts, Familien und Freunde','photobeat_people9','Paar vor einer schwarzen Wand mit türkisem und rosa Rauch','Porträts'),
  ('natur','Draußen','Sachsen, Berge und Nachtlicht','photobeat_natur12','Rosa blühende Kirschbäume vor einer Hausreihe','Naturfotos'),
@@ -151,10 +152,10 @@ innen('Über mich: Theres von Photo Beat aus Chemnitz','Theres hat über 100 Hoc
 <div class="wrap block bilder3">{"".join(f'<div class="frame frame--photo">{bild(x,a,"(min-width:640px) 33vw, 100vw","frame__img")}</div>' for x,a in [("img_8086-scaled","Theres mit Sonnenbrille vor einer Ziegelwand"),("photobeat_people4","Theres hält eine brennende Wunderkerze"),("0459-abrux-dsc02960","Theres in weißem Hemd mit Blumenstrauß")])}</div>
 <div class="wrap block grid grid--top"><div class="span-5"><h2>Sechs schnelle Fragen</h2></div><div class="faq span-6 start-7">{"".join(f'<div class="faq__item"><h3>{q}</h3><p>{a}</p></div>' for q,a in FR)}</div></div>''',og='theres-portrait-1000.webp')
 # ---------- Blog
-exec(open('/home/claude/fotoneu/src/blog.py').read())
+exec(open(HIER+'src/blog.py').read())
 # ---------- Recht und Kleines
 for slug,t,d in [('impressum','Impressum | Photo Beat','Anbieter und Kontakt von Photo Beat aus Chemnitz.'),('datenschutzerklarung','Datenschutz | Photo Beat','Wie Photo Beat mit deinen Daten umgeht.'),('cookie-richtlinie-eu','Cookies | Photo Beat','Diese Website setzt keine Cookies.')]:
-    s=open(f'/home/claude/fotoneu/alt/{slug}/index.html').read() if slug!='datenschutzerklarung' else open('/home/claude/fotoneu/src/datenschutz.html').read()
+    s=open(HIER+f'alt/{slug}/index.html').read() if slug!='datenschutzerklarung' else open(HIER+'src/datenschutz.html').read()
     m=s[s.index('<main'):s.index('</main>')];m=m[m.index('>')+1:];m=re.sub(r'<(style|svg).*?</\1>','',m,flags=re.S);m=re.sub(r'</?(?:div|section|header|article|span)[^>]*>','',m);m=re.sub(r'<(h\d|p|ul|ol|li|strong|em|br)\s[^>]*>',r'<\1>',m)
     m=re.sub(r'<(/?)h1>',r'<\1h2>',m) if m.count('<h1')>1 else m
     if '<h1' not in m:m=re.sub(r'<h2>(.*?)</h2>',r'<h1>\1</h1>',m,count=1,flags=re.S)
@@ -164,6 +165,6 @@ innen('Danke für deine Anfrage | Photo Beat','Deine Nachricht an Photo Beat ist
 innen('Seite nicht gefunden | Photo Beat','Diese Seite gibt es bei Photo Beat nicht.','/404','','<div class="wrap kopf leer"><h1>Dieses Bild ist nichts geworden</h1><p class="t-lead">Die Seite gibt es nicht. Die Alben schon.</p><div class="btn-row"><a class="btn btn--primary" href="/albums/">Fotos ansehen</a></div></div>')
 S=['/','/eure-hochzeit/','/albums/']+[f'/album/{a[0]}/' for a in AL]+['/about/','/blog/']+[f'/{p[0]}/' for p in POSTS]
 schreibe('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>https://photo-beat.de{x}</loc></url>\n' for x in S)+'</urlset>\n')
-os.makedirs(D+'photobeatbox');shutil.copy('/home/claude/fotoneu/alt/photobeatbox/index.html',D+'photobeatbox/index.html');[(os.makedirs(D+x,exist_ok=True),shutil.copy('/home/claude/fotoneu/alt/'+x+'/site.'+x,D+x+'/')) for x in('css','js')]
-for g in(300,):shutil.copy(f'/home/claude/photobeat-galerie/site/box/fonts/montserrat-latin-{g}-normal.woff2',D+'fonts/')
+os.makedirs(D+'photobeatbox');shutil.copy(HIER+'alt/photobeatbox/index.html',D+'photobeatbox/index.html');[(os.makedirs(D+x,exist_ok=True),shutil.copy(HIER+'alt/'+x+'/site.'+x,D+x+'/')) for x in('css','js')]
+for g in(300,):shutil.copy(WURZEL+f'site/box/fonts/montserrat-latin-{g}-normal.woff2',D+'fonts/')
 print(len(glob.glob(D+'**/*.html',recursive=True)),'Seiten')

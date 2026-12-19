@@ -25,7 +25,6 @@ t=lambda y,g,w,x:f'<text x="213" y="{y}" text-anchor="middle" font-family="Monts
 S1='<path d="M119 387L307 386L307 494L119 491Z" fill="#2AAFB5"></path>'+t(439,27,900,'Anna &amp; Max')+t(466,17,500,'12.06.2027')
 S2='<path d="M119 387L307 386L307 494L119 491Z" fill="#2563eb"></path>'+t(439,27,900,'25 Jahre')+t(466,17,500,'Muster GmbH')
 import os
-os.system("cd /home/claude/photobeat-galerie/site/box && true")
 rahmen('Wahl_B_Hochzeit','B Hochzeit','#07090a','#ffffff',logo(0)+box('/tmp/box_hoch.svg','#7fe3e7','#eafcfd','','',S1)+h1([('Ja!',900),('Und jetzt',300),('alle aufs',300),('Bild.',300)],58,232,300)+p('Die Fotobox für eure Hochzeit in Chemnitz und Umgebung.',500,'#c3cbce',236),'#7fe3e7','ab 249 € am Tag')
 rahmen('Wahl_B_Firmen','B Firmen','#ffffff','#0c0f10',logo(1)+box('/tmp/box_firm.svg','#39444a','#e9eef0','','#2563eb',S2)+h1([('Ihre',900),('Marke',900),('feiert',900),('mit.',900)],58,232,300)+p(SF,500,'#4a5256',236),'#136f75','ab 449 € am Tag')
 rahmen('Wahl_C_Hochzeit','C Hochzeit','#2AAFB5','#001516',logo(1).replace('logo-dunkel','logo-mono')+h1([('Ja!',900)],190,176)+h1([('Und jetzt',300),('alle aufs Bild.',300)],58,392)+p(SH,560,'#001516',330,19),'#001516','ab 249 € am Tag')
