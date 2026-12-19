@@ -1135,7 +1135,7 @@ async function mailSenden(env, betreff, text, o = {}) {
   try {
     const r = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(5000),
       headers: { authorization: `Bearer ${env.MAIL_SCHLUESSEL.trim()}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: o.von || "Photo Beat Box <onboarding@resend.dev>", to: [o.an || env.MAIL_AN || "info@photo-beat.de"], subject: betreff, text, ...(o.html ? { html: o.html } : {}), ...(o.antwort ? { reply_to: o.antwort } : {}) }) });
+      body: JSON.stringify({ from: o.von || (env.MAIL_ABSENDER ? `Photo Beat Fotobox <${env.MAIL_ABSENDER.trim()}>` : "Photo Beat Box <onboarding@resend.dev>"), to: [o.an || env.MAIL_AN || "info@photo-beat.de"], subject: betreff, text, ...(o.html ? { html: o.html } : {}), ...(o.antwort ? { reply_to: o.antwort } : {}) }) });
     if (r.ok) return "";
     const j = await r.json().catch(() => ({}));
     return `Resend meldet ${r.status}: ${j.message || "unbekannter Fehler"}`;
