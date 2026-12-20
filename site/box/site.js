@@ -8,7 +8,7 @@ const WA='https://wa.me/4915778134202?text=';
 // Vor der Zustimmung wird kein Google-Skript geladen. Erst wenn „Statistik“ erlaubt ist, kommt gtag.js dazu.
 // Anzeigen bleiben aus (ad_storage, ad_user_data, ad_personalization: denied).
 // Mess-ID hier eintragen (G-…). Leer = es wird nie etwas von Google geladen.
-const GA_ID='';
+const GA_ID='G-F1MF08NQNJ';
 const CK='pb-cookies';
 // Kategorien im Banner. Neue Dienste (z. B. YouTube) hier als eigene Kategorie ergänzen:
 //   {k:'medien',n:'Externe Medien',t:'YouTube-Videos werden erst nach Zustimmung geladen. Dabei gehen Daten an Google.',an:()=>{},aus:()=>{}}
