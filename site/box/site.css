@@ -820,3 +820,19 @@ form.anfrage .paketwahl-neu .pille{min-height:54px;padding:6px 10px;gap:0 8px}.p
 .cookie-banner .cb-kat:has(input:disabled){cursor:default}
 .cookie-banner .cb-speichern{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--tq)}
 .cookie-banner .cb-mehr{display:block;margin:12px auto 0;padding:4px 8px;border:0;background:none;color:var(--tq-hell);font:700 14px Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
+/* Vergleich Photo Beat vs. andere */
+.vt-rahmen{margin:24px -20px 0;padding:0 20px 6px;overflow-x:auto;scrollbar-width:none}.vt-rahmen::-webkit-scrollbar{display:none}
+.vt{display:grid;grid-template-columns:110px repeat(4,minmax(128px,1fr));min-width:640px;background:var(--weiss);border:1px solid var(--linie);border-radius:var(--r);overflow:hidden}
+.vt>div{padding:12px 12px;border-top:1px solid var(--linie);font-size:13px;line-height:1.4}
+.vt-l{position:sticky;left:0;background:var(--weiss);z-index:1;color:var(--grau);font-weight:700;font-size:12px;box-shadow:1px 0 0 var(--linie)}
+.vt-k,.vt-ecke{border-top:0!important;text-align:center}
+.vt-k b{display:block;font-size:13px;margin-top:6px;color:var(--grau)}
+.vt-bild{height:120px;display:flex;align-items:flex-end;justify-content:center}
+.vt-bild img{height:120px;width:auto}.vt-bild svg{height:96px;width:auto}
+.vt-z{text-align:center;color:var(--grau)}
+.vt-pb{background:rgba(42,175,181,.09);color:var(--tinte);font-weight:600}
+.vt-k.vt-pb b{color:var(--tq-text);font-size:15px}
+.vt-z i{font-style:normal;font-weight:900;display:block;margin:0 auto 2px}
+.vt-z i{width:22px;height:22px;border-radius:50%;display:grid!important;place-items:center;font-size:12px;margin:0 auto 4px!important}.vt-z .vj{background:var(--tq);color:#00191a}.vt-z .vx{background:#fbe3e0;color:#b3392b}.vt-z .vt-teil{background:#fdf0d5;color:#9a6a00;font-size:15px}
+.vg-hinweis{font-size:13px;margin-top:12px}
+@media(min-width:860px){.vt-rahmen{margin:28px 0 0;padding:0;overflow:visible}.vt{grid-template-columns:180px 1.2fr 1fr 1fr 1fr;min-width:0}.vt>div{padding:15px 18px;font-size:14px}.vt-l{font-size:14px;position:static;box-shadow:none}.vt-bild,.vt-bild img{height:160px}.vt-bild svg{height:120px}.vt-k b{font-size:15px}.vt-k.vt-pb b{font-size:18px}.nur-handy{display:none}}
