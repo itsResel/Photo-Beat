@@ -810,6 +810,6 @@ form.anfrage .paketwahl-neu .pille{min-height:54px;padding:6px 10px;gap:0 8px}.p
 .vt-pb{background:rgba(42,175,181,.09);color:var(--tinte);font-weight:600}
 .vt-k.vt-pb b{color:var(--tq-text);font-size:15px}
 .vt-z i{font-style:normal;font-weight:900;display:block;margin:0 auto 2px}
-.vt-z .vj{color:var(--tq-text);font-size:16px}.vt-z .vn{color:#b7c0c4;font-size:18px}
+.vt-z i{width:22px;height:22px;border-radius:50%;display:grid!important;place-items:center;font-size:12px;margin:0 auto 4px!important}.vt-z .vj{background:var(--tq);color:#00191a}.vt-z .vx{background:#fbe3e0;color:#b3392b}.vt-z .vt-teil{background:#fdf0d5;color:#9a6a00;font-size:15px}
 .vg-hinweis{font-size:13px;margin-top:12px}
 @media(min-width:860px){.vt-rahmen{margin:28px 0 0;padding:0;overflow:visible}.vt{grid-template-columns:180px 1.2fr 1fr 1fr 1fr;min-width:0}.vt>div{padding:15px 18px;font-size:14px}.vt-l{font-size:14px;position:static;box-shadow:none}.vt-bild,.vt-bild img{height:160px}.vt-bild svg{height:120px}.vt-k b{font-size:15px}.vt-k.vt-pb b{font-size:18px}.nur-handy{display:none}}
