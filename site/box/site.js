@@ -5,13 +5,25 @@ const LIVE=/photo-beat/.test(location.hostname);
 const WA='https://wa.me/4915778134202?text=';
 
 // Cookie-Banner und Google Analytics 4 mit Consent Mode v2
-// Vor der Zustimmung wird kein Google-Skript geladen. Erst bei „Alle annehmen“ kommt gtag.js dazu, nur für Statistik.
+// Vor der Zustimmung wird kein Google-Skript geladen. Erst wenn „Statistik“ erlaubt ist, kommt gtag.js dazu.
 // Anzeigen bleiben aus (ad_storage, ad_user_data, ad_personalization: denied).
 // Mess-ID hier eintragen (G-…). Leer = es wird nie etwas von Google geladen.
 const GA_ID='';
 const CK='pb-cookies';
-const wahl=()=>{try{return localStorage.getItem(CK)}catch(e){return null}};
-const wahlMerken=v=>{try{localStorage.setItem(CK,v)}catch(e){}};
+// Kategorien im Banner. Neue Dienste (z. B. YouTube) hier als eigene Kategorie ergänzen:
+//   {k:'medien',n:'Externe Medien',t:'YouTube-Videos werden erst nach Zustimmung geladen. Dabei gehen Daten an Google.',an:()=>{},aus:()=>{}}
+// Andere Skripte fragen mit PBCookies.erlaubt('medien') und hören auf das Ereignis 'pb-cookies' (document).
+// Die Datenschutzerklärung dann um den Dienst ergänzen.
+const KATEGORIEN=[
+ {k:'noetig',n:'Nötig',t:'Speichert nur eure Auswahl in diesem Banner. Ohne geht die Website nicht richtig.',fest:true},
+ {k:'statistik',n:'Statistik',t:'Google Analytics 4 zeigt mir, welche Seiten gelesen werden und wie viele Anfragen über die Website kommen. Google setzt dafür Cookies, Daten können in die USA gehen.',an:()=>gaAn(),aus:()=>gaAus()}
+];
+const WAEHLBAR=KATEGORIEN.filter(x=>!x.fest);
+// Gespeichert wird {statistik:true,…}. Frühere Werte 'alle' und 'noetig' werden weiter verstanden.
+const wahl=()=>{let v=null;try{v=localStorage.getItem(CK)}catch(e){}if(v==='alle')return Object.fromEntries(WAEHLBAR.map(x=>[x.k,true]));if(v==='noetig')return Object.fromEntries(WAEHLBAR.map(x=>[x.k,false]));try{const o=JSON.parse(v);return o&&typeof o==='object'?o:null}catch(e){return null}};
+const wahlMerken=o=>{try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}};
+let aktuell=wahl();
+const erlaubt=k=>!!(aktuell&&aktuell[k]===true);
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
@@ -24,18 +36,31 @@ const gaAus=()=>{if(gaDa)gtag('consent','update',{analytics_storage:'denied'});
  // Vorhandene GA-Cookies (_ga, _ga_…) löschen, auf der eigenen und der übergeordneten Domain
  const h=location.hostname.split('.');
  document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>{document.cookie=n+'=;max-age=0;path=/';for(let i=0;i<h.length-1;i++)document.cookie=n+'=;max-age=0;path=/;domain=.'+h.slice(i).join('.')})};
+const anwenden=(o,speichern)=>{const vorher=aktuell;aktuell=o;if(speichern)wahlMerken(o);
+ WAEHLBAR.forEach(x=>{if(o[x.k])x.an&&x.an();else if(vorher&&vorher[x.k])x.aus&&x.aus();else if(speichern)x.aus&&x.aus()});
+ document.dispatchEvent(new CustomEvent('pb-cookies',{detail:{...o}}))};
 let cb,cbVon=null;
-const cbAuf=fokus=>{
+const cbZu=()=>{cb.hidden=true;if(cbVon&&cbVon.isConnected)cbVon.focus();cbVon=null};
+const cbAuf=(fokus,einstellungen)=>{
  if(!cb){cb=document.createElement('div');cb.className='cookie-banner';cb.setAttribute('role','dialog');cb.setAttribute('aria-labelledby','cb-titel');cb.setAttribute('aria-describedby','cb-text');
-  cb.innerHTML='<p class="cb-titel" id="cb-titel">Cookies und Statistik</p><p class="cb-text" id="cb-text">Ich würde gern mit Google Analytics sehen, welche Seiten gelesen werden und wie viele Anfragen über die Website kommen. Dafür setzt Google Cookies, Daten können in die USA gehen. Das passiert nur, wenn ihr zustimmt. Ändern könnt ihr das jederzeit unten unter „Cookie-Einstellungen“. <a href="datenschutz#google-analytics">Datenschutzerklärung</a></p><div class="cb-knoepfe"><button type="button" class="btn" data-cb="alle">Alle annehmen</button><button type="button" class="btn" data-cb="noetig">Nur nötige</button></div>';
-  cb.addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const v=b.dataset.cb;wahlMerken(v);v==='alle'?gaAn():gaAus();cb.hidden=true;if(cbVon&&cbVon.isConnected)cbVon.focus();cbVon=null});
+  cb.innerHTML='<p class="cb-titel" id="cb-titel">Cookies und Statistik</p><p class="cb-text" id="cb-text">Ich würde gern mit Google Analytics sehen, welche Seiten gelesen werden und wie viele Anfragen über die Website kommen. Das passiert nur, wenn ihr zustimmt. Ändern könnt ihr das jederzeit unten unter „Cookie-Einstellungen“. <a href="datenschutz#google-analytics">Datenschutzerklärung</a></p>'
+   +'<div class="cb-einst" id="cb-einst" hidden>'+KATEGORIEN.map(x=>'<label class="cb-kat"><span><b>'+x.n+'</b>'+x.t+'</span><input type="checkbox" role="switch" data-kat="'+x.k+'"'+(x.fest?' checked disabled':'')+'></label>').join('')+'<button type="button" class="btn cb-speichern" data-cb="auswahl">Auswahl speichern</button></div>'
+   +'<div class="cb-knoepfe"><button type="button" class="btn" data-cb="alle">Alle annehmen</button><button type="button" class="btn" data-cb="noetig">Nur nötige</button></div>'
+   +'<button type="button" class="cb-mehr" data-cb="einst" aria-expanded="false" aria-controls="cb-einst">Einstellungen</button>';
+  cb.addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const v=b.dataset.cb;
+   if(v==='einst'){const e2=$('.cb-einst',cb),o=e2.hidden;e2.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Einstellungen schließen':'Einstellungen';if(o)$('.cb-kat input:not([disabled])',cb).focus();return}
+   const o=Object.fromEntries(WAEHLBAR.map(x=>[x.k,v==='alle'?true:v==='noetig'?false:$('[data-kat="'+x.k+'"]',cb).checked]));
+   anwenden(o,true);cbZu()});
   document.body.appendChild(cb)}
- cb.hidden=false;if(fokus)$('[data-cb]',cb).focus()};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-cookie-einstellungen]');if(!a)return;e.preventDefault();cbVon=a;cbAuf(true)});
-const gewaehlt=wahl();
-if(gewaehlt==='alle')gaAn();else if(gewaehlt!=='noetig')cbAuf(false);
+ // Schalter zeigen den gespeicherten Stand
+ WAEHLBAR.forEach(x=>{$('[data-kat="'+x.k+'"]',cb).checked=erlaubt(x.k)});
+ const e2=$('.cb-einst',cb),m=$('.cb-mehr',cb);e2.hidden=!einstellungen;m.setAttribute('aria-expanded',!!einstellungen);m.textContent=einstellungen?'Einstellungen schließen':'Einstellungen';
+ cb.hidden=false;if(fokus)(einstellungen?$('.cb-kat input:not([disabled])',cb):$('[data-cb]',cb)).focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cookie-einstellungen]');if(!a)return;e.preventDefault();cbVon=a;cbAuf(true,true)});
+window.PBCookies={erlaubt,oeffnen:()=>cbAuf(true,true)};
+if(aktuell)anwenden(aktuell,false);else cbAuf(false,false);
 // Anfrage erfolgreich gesendet: nur Anlass und Paket, keine Namen, Mails oder Nachrichten
-const lead=d=>{if(gaDa&&wahl()==='alle')gtag('event','generate_lead',{anlass:String(d.anlass||(d.art==='firma'?'Firmenfeier':'')).slice(0,100),paket:String(d.paket||'offen').slice(0,100)})};
+const lead=d=>{if(gaDa&&erlaubt('statistik'))gtag('event','generate_lead',{anlass:String(d.anlass||(d.art==='firma'?'Firmenfeier':'')).slice(0,100),paket:String(d.paket||'offen').slice(0,100)})};
 
 // iPhone und iPad zoomen sonst beim Antippen kleiner Felder. Selbst zoomen mit zwei Fingern geht dort trotzdem
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)){const v=$('meta[name=viewport]');if(v)v.content+=',maximum-scale=1'}
