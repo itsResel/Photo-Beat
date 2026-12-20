@@ -4,6 +4,39 @@ const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LIVE=/photo-beat/.test(location.hostname);
 const WA='https://wa.me/4915778134202?text=';
 
+// Cookie-Banner und Google Analytics 4 mit Consent Mode v2
+// Vor der Zustimmung wird kein Google-Skript geladen. Erst bei „Alle annehmen“ kommt gtag.js dazu, nur für Statistik.
+// Anzeigen bleiben aus (ad_storage, ad_user_data, ad_personalization: denied).
+// Mess-ID hier eintragen (G-…). Leer = es wird nie etwas von Google geladen.
+const GA_ID='';
+const CK='pb-cookies';
+const wahl=()=>{try{return localStorage.getItem(CK)}catch(e){return null}};
+const wahlMerken=v=>{try{localStorage.setItem(CK,v)}catch(e){}};
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('set','ads_data_redaction',true);
+let gaDa=false;
+const gaAn=()=>{if(!/^G-[A-Z0-9]+$/.test(GA_ID))return;gtag('consent','update',{analytics_storage:'granted'});if(gaDa)return;gaDa=true;
+ gtag('js',new Date());gtag('config',GA_ID);
+ const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);document.head.appendChild(sc)};
+const gaAus=()=>{if(gaDa)gtag('consent','update',{analytics_storage:'denied'});
+ // Vorhandene GA-Cookies (_ga, _ga_…) löschen, auf der eigenen und der übergeordneten Domain
+ const h=location.hostname.split('.');
+ document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>{document.cookie=n+'=;max-age=0;path=/';for(let i=0;i<h.length-1;i++)document.cookie=n+'=;max-age=0;path=/;domain=.'+h.slice(i).join('.')})};
+let cb,cbVon=null;
+const cbAuf=fokus=>{
+ if(!cb){cb=document.createElement('div');cb.className='cookie-banner';cb.setAttribute('role','dialog');cb.setAttribute('aria-labelledby','cb-titel');cb.setAttribute('aria-describedby','cb-text');
+  cb.innerHTML='<p class="cb-titel" id="cb-titel">Cookies und Statistik</p><p class="cb-text" id="cb-text">Ich würde gern mit Google Analytics sehen, welche Seiten gelesen werden und wie viele Anfragen über die Website kommen. Dafür setzt Google Cookies, Daten können in die USA gehen. Das passiert nur, wenn ihr zustimmt. Ändern könnt ihr das jederzeit unten unter „Cookie-Einstellungen“. <a href="datenschutz#google-analytics">Datenschutzerklärung</a></p><div class="cb-knoepfe"><button type="button" class="btn" data-cb="alle">Alle annehmen</button><button type="button" class="btn" data-cb="noetig">Nur nötige</button></div>';
+  cb.addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const v=b.dataset.cb;wahlMerken(v);v==='alle'?gaAn():gaAus();cb.hidden=true;if(cbVon&&cbVon.isConnected)cbVon.focus();cbVon=null});
+  document.body.appendChild(cb)}
+ cb.hidden=false;if(fokus)$('[data-cb]',cb).focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cookie-einstellungen]');if(!a)return;e.preventDefault();cbVon=a;cbAuf(true)});
+const gewaehlt=wahl();
+if(gewaehlt==='alle')gaAn();else if(gewaehlt!=='noetig')cbAuf(false);
+// Anfrage erfolgreich gesendet: nur Anlass und Paket, keine Namen, Mails oder Nachrichten
+const lead=d=>{if(gaDa&&wahl()==='alle')gtag('event','generate_lead',{anlass:String(d.anlass||(d.art==='firma'?'Firmenfeier':'')).slice(0,100),paket:String(d.paket||'offen').slice(0,100)})};
+
 // iPhone und iPad zoomen sonst beim Antippen kleiner Felder. Selbst zoomen mit zwei Fingern geht dort trotzdem
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)){const v=$('meta[name=viewport]');if(v)v.content+=',maximum-scale=1'}
 
@@ -269,7 +302,7 @@ $$('form.anfrage').forEach(f=>f.addEventListener('submit',async e=>{e.preventDef
  const fd=new FormData(f),d=Object.fromEntries(fd);for(const k of['paket','welt','highlights'])if(fd.getAll(k).length)d[k]=fd.getAll(k).filter(Boolean).join(', ');if(f.dataset.summe)d.gesamt=f.dataset.summe;
  if(!LIVE){ok.textContent='Vorschau: Hier wurde nichts gesendet.';return}
  b.disabled=true;try{const r=await fetch('api/anfrage',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});
-  ok.textContent=r.ok?(d.art==='firma'?'Vielen Dank für Ihre Anfrage!\nIch melde mich innerhalb von 24 Stunden bei Ihnen.':'Danke für eure Anfrage!\n'+(x=>x.aufAnfrage?'Ich prüfe euren Tag und melde mich':(x.vorgemerkt?'Euren Tag halte ich euch frei. ':'')+'Ich melde mich')(await r.json().catch(()=>({})))+' innerhalb von 24 Stunden.'):'Das hat nicht geklappt. Schreib mir bitte an info@photo-beat.de oder per WhatsApp.';if(r.ok){const[t0,...t1]=ok.textContent.split('\n');ok.replaceChildren(Object.assign(document.createElement('strong'),{className:'ok-titel',textContent:t0}),t1.join(' '));f.reset();if(f.dataset.schritt){f.classList.add('gesendet');f.scrollIntoView({block:'center'})}}}
+  ok.textContent=r.ok?(d.art==='firma'?'Vielen Dank für Ihre Anfrage!\nIch melde mich innerhalb von 24 Stunden bei Ihnen.':'Danke für eure Anfrage!\n'+(x=>x.aufAnfrage?'Ich prüfe euren Tag und melde mich':(x.vorgemerkt?'Euren Tag halte ich euch frei. ':'')+'Ich melde mich')(await r.json().catch(()=>({})))+' innerhalb von 24 Stunden.'):'Das hat nicht geklappt. Schreib mir bitte an info@photo-beat.de oder per WhatsApp.';if(r.ok){lead(d);const[t0,...t1]=ok.textContent.split('\n');ok.replaceChildren(Object.assign(document.createElement('strong'),{className:'ok-titel',textContent:t0}),t1.join(' '));f.reset();if(f.dataset.schritt){f.classList.add('gesendet');f.scrollIntoView({block:'center'})}}}
  catch(_){ok.textContent='Das hat nicht geklappt. Schreib mir bitte an info@photo-beat.de oder per WhatsApp.'}b.disabled=false}));
 })();
 
