@@ -797,3 +797,22 @@ form.anfrage .paketwahl-neu .pille{min-height:54px;padding:6px 10px;gap:0 8px}.p
 .mom{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:22px -20px 0;padding:0 20px;scrollbar-width:none}.mom::-webkit-scrollbar{display:none}.mom img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;scroll-snap-align:start}.mom-text{font-size:14px;margin-top:14px}@media(min-width:860px){.mom{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:28px 0 0;padding:0;overflow:visible}}
 /* Welt-Dialog: auf niedrigen Bildschirmen den Bildschirm kleiner, damit die Knöpfe sichtbar bleiben */
 @media(min-width:860px){.welt-dialog .wb-schirm{width:calc(100% - 18px);max-width:calc((100dvh - 290px)*16/9);box-sizing:border-box;margin-left:auto;margin-right:auto}.welt-dialog .wb-links{display:flex;flex-direction:column;align-items:stretch}.welt-dialog .wb-hin,.welt-dialog .wb-stufen{max-width:calc((100dvh - 290px)*16/9 + 18px);width:100%;margin-left:auto;margin-right:auto}}
+/* Vergleich Photo Beat vs. andere */
+.vg{border:1px solid var(--linie);border-radius:var(--r);overflow:hidden;background:var(--weiss);margin-top:24px}
+.vg ul{list-style:none;margin:0;padding:0}
+.vg li{display:grid;grid-template-columns:1fr;gap:8px;padding:16px 18px;border-top:1px solid var(--linie)}
+.vg li:first-child{border-top:0}
+.vg li>b{font-size:14px;letter-spacing:.02em}
+.vg-pb{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.vg-pb i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--tq);color:#00191a;font-style:normal;font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.vg-andere{color:var(--grau);font-size:14px;padding-left:32px;position:relative}
+.vg-andere::before{content:"Oft bei anderen: ";font-weight:700}
+.vg-kopf{display:none}
+.vg-hinweis{font-size:13px;margin-top:10px}
+@media(min-width:860px){
+.vg-kopf{display:grid;grid-template-columns:200px 1.2fr 1fr;gap:24px;padding:14px 24px;background:var(--hell);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--grau)}
+.vg-kopf .vg-pb-kopf{color:var(--tq-text)}
+.vg li{grid-template-columns:200px 1.2fr 1fr;gap:24px;padding:18px 24px;align-items:start}
+.vg-andere{padding-left:0}.vg-andere::before{content:none}
+.vg-pb{background:linear-gradient(90deg,rgba(42,175,181,.08),transparent)}
+}
