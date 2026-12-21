@@ -1239,20 +1239,24 @@ async function adminAnfragen(env) {
   const objs = (await listAll(env, "anfragen/")).sort((a, b) => (a.key < b.key ? 1 : -1)).slice(0, 100);
   const liste = await Promise.all(objs.map(async (o) => ({ id: o.key.slice(9), d: await jget(env, o.key, {}) })));
   const ang = (await jget(env, "_termine.json", {})).angefragt || {};
-  const f = (d) => {
+  const b64 = (s) => { const u = new TextEncoder().encode(s); let t = ""; for (const c of u) t += String.fromCharCode(c); return btoa(t); };
+  const f = (d, id) => {
     const k = d.kontakt || {};
     const name = d.name || k.name || "", mail = d.mail || k.mail || "", tel = d.tel || k.tel || "";
     const zeilen = [["Art", d.art === "kontakt" ? "Nachricht über photo-beat.de" : d.art === "baukasten" ? "Box gestaltet" : d.art === "firma" ? "Firmenanfrage" : "Kurze Anfrage"], ["Firma", d.firma], ["Datum der Feier", d.datum], ["Anlass", d.anlass], ["Ort", d.ort], ["Paket", d.paket], ["Highlights", Array.isArray(d.highlights) ? d.highlights.join(", ") : d.highlights], ["Code", d.code ? d.code + (d.geschenk ? " → Fotoaufgaben geschenkt" : " → unbekannt oder abgelaufen") : ""], ["Motto-Welt", d.welt], ["Eigenes Design", d.eigen ? "ja" : ""], ["Preis im Formular", d.gesamt], ["Text", d.text], ["Möchte", d.was], ["Wann und wo", d.wann], ["Nachricht", d.msg || d.nachricht], ["Geschrieben auf", d.seite]].filter(([, v]) => v);
+    const code = "PBANFRAGE:" + b64(JSON.stringify({ id, name, mail, tel, firma: d.firma || "", datum: d.datum || "", anlass: d.anlass || "", ort: d.ort || "", paket: d.paket || "", highlights: d.highlights || "", eigen: !!d.eigen, welt: d.welt || "", msg: d.msg || d.nachricht || "", gesamt: d.gesamt || "", code: d.code || "", geschenk: !!d.geschenk, art: d.art || "", eingang: d.eingang || "" }));
     return `<b>${esc(name || "Ohne Namen")}</b> <span class="muted small">eingegangen ${esc(new Date(d.eingang).toLocaleString("de-DE", { timeZone: "Europe/Berlin" }))}</span>
       <div class="small"><a href="mailto:${esc(mail)}">${esc(mail)}</a>${tel ? ` · <a href="tel:${esc(tel)}">${esc(tel)}</a>` : ""}</div>
-      <table class="small">${zeilen.map(([a, v]) => `<tr><td class="muted">${esc(a)}</td><td>${esc(String(v))}</td></tr>`).join("")}</table>`;
+      <table class="small">${zeilen.map(([a, v]) => `<tr><td class="muted">${esc(a)}</td><td>${esc(String(v))}</td></tr>`).join("")}</table>
+      <p><button class="btn ghost" data-c="${esc(code)}" onclick="buero(this)">Ins Büro übernehmen</button></p>`;
   };
   return page("Anfragen", `
     <p class="row"><a class="btn ghost" href="/admin">← Übersicht</a> ${env.MAIL_SCHLUESSEL ? `<button class="btn ghost" onclick="testmail(this)">Test-E-Mail senden</button>` : ""}</p>
     ${env.MAIL_SCHLUESSEL ? "" : `<p class="small" style="color:#f2c14e">E-Mail bei neuen Anfragen ist noch aus: Der Schlüssel fehlt in Cloudflare.</p>`}
-    ${liste.length ? liste.map((a) => `<div class="box">${f(a.d)}${Object.values(ang).includes(a.id) ? `<p class="small" style="color:#f2c14e"><b>Der Tag ist geblockt. Auf der Website steht er als vergeben.</b></p><p class="row"><button class="btn" onclick="ja('${esc(a.id)}')">Zusagen, Tag ist gebucht</button> <button class="btn ghost" onclick="del('${esc(a.id)}',this,1)">Absagen, Tag wieder frei</button></p>` : `${a.d.status === "zugesagt" ? `<p class="small" style="color:#2AAFB5"><b>Zugesagt, der Tag ist gebucht.</b></p>` : ""}<p><button class="btn ghost" onclick="del('${esc(a.id)}',this)">Erledigt, löschen</button></p>`}</div>`).join("") : `<p class="muted">Noch keine Anfragen.</p>`}
+    ${liste.length ? liste.map((a) => `<div class="box">${f(a.d, a.id)}${Object.values(ang).includes(a.id) ? `<p class="small" style="color:#f2c14e"><b>Der Tag ist geblockt. Auf der Website steht er als vergeben.</b></p><p class="row"><button class="btn" onclick="ja('${esc(a.id)}')">Zusagen, Tag ist gebucht</button> <button class="btn ghost" onclick="del('${esc(a.id)}',this,1)">Absagen, Tag wieder frei</button></p>` : `${a.d.status === "zugesagt" ? `<p class="small" style="color:#2AAFB5"><b>Zugesagt, der Tag ist gebucht.</b></p>` : ""}<p><button class="btn ghost" onclick="del('${esc(a.id)}',this)">Erledigt, löschen</button></p>`}</div>`).join("") : `<p class="muted">Noch keine Anfragen.</p>`}
     <style>${ADMIN_CSS}td{padding:2px 12px 2px 0;vertical-align:top}</style>
-    <script>async function testmail(b){b.disabled=true;const r=await fetch('/api/admin/testmail',{method:'POST',headers:{'x-pb':'1'}});b.disabled=false;alert(r.ok?'Gesendet. Schau in dein Postfach, auch in den Spam-Ordner.':(await r.json().catch(()=>({}))).fehler||'Hat nicht geklappt')}
+    <script>async function buero(b){const c=b.dataset.c;try{await navigator.clipboard.writeText(c);b.textContent='Kopiert – jetzt im Büro einfügen'}catch(_){prompt('Kopieren und im Büro einfügen:',c)}}
+    async function testmail(b){b.disabled=true;const r=await fetch('/api/admin/testmail',{method:'POST',headers:{'x-pb':'1'}});b.disabled=false;alert(r.ok?'Gesendet. Schau in dein Postfach, auch in den Spam-Ordner.':(await r.json().catch(()=>({}))).fehler||'Hat nicht geklappt')}
     async function ja(id){const r=await fetch('/api/admin/anfrage/'+id+'/zusagen',{method:'POST',headers:{'x-pb':'1'}});if(r.ok)location.reload();else alert((await r.json().catch(()=>({}))).fehler||'Hat nicht geklappt')}
     async function del(id,b,ab){if(!confirm(ab?'Anfrage löschen und den Tag wieder freigeben? Eine Nachricht geht dabei nicht raus.':'Anfrage löschen? Ein gebuchter Tag bleibt gebucht.'))return;const r=await fetch('/api/admin/anfrage/'+id,{method:'DELETE',headers:{'x-pb':'1'}});if(r.ok)b.closest('.box').remove()}</script>`);
 }
